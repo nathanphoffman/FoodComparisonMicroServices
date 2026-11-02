@@ -23,10 +23,10 @@ from .wild_fish import compute_wild_fish
 __all__ = [
     "CropMixTotals",
     "CropShare",
-    "summarize_crop_mix",
     "compute_land_use_square_meters_per_kg",
     "compute_per_yield_impacts",
     "compute_pesticide_paf_impacts",
     "compute_water_and_emissions",
     "compute_wild_fish",
+    "summarize_crop_mix",
 ]

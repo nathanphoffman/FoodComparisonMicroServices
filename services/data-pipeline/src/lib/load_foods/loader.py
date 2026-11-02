@@ -9,7 +9,16 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ...food_types import (
-    FOOD_TYPE_PLANT, FOOD_TYPE_ANIMAL, Food, Animal, Plant, AnimalFeed, PlantAnimalKill, PlantPesticide, Composite, CompositeIngredient,
+    FOOD_TYPE_ANIMAL,
+    FOOD_TYPE_PLANT,
+    Animal,
+    AnimalFeed,
+    Composite,
+    CompositeIngredient,
+    Food,
+    Plant,
+    PlantAnimalKill,
+    PlantPesticide,
 )
 
 from ...paths import TEXT_ENCODING
@@ -24,6 +33,7 @@ from .extract_records import (
     extract_plant_record,
 )
 
+
 @dataclass
 class CategoryData:
     foods: list[Food] = field(default_factory=list)
@@ -34,6 +44,7 @@ class CategoryData:
     plant_pesticides: list[PlantPesticide] = field(default_factory=list)
     composites: list[Composite] = field(default_factory=list)
     composite_ingredients: list[CompositeIngredient] = field(default_factory=list)
+
 
 def load_category_foods(data_dir: Path) -> CategoryData:
     """Loads all category JSON files and returns assembled in-memory data structures."""
@@ -57,6 +68,7 @@ def load_category_foods(data_dir: Path) -> CategoryData:
 
     return category_data
 
+
 def _read_category_items(data_dir: Path) -> Iterator[dict]:
     """Yields every food item from the category files, in CATEGORY_FILES order.
     Missing category files are skipped."""
@@ -69,12 +81,14 @@ def _read_category_items(data_dir: Path) -> Iterator[dict]:
 
         yield from json.loads(category_path.read_text(encoding=TEXT_ENCODING))
 
+
 def _add_animal(category_data: CategoryData, item: dict) -> None:
     """Adds an animal record and its feed rows. Feed row ids run on from the last one."""
     category_data.animals.append(extract_animal_record(item))
     category_data.animal_feed.extend(
         extract_animal_feed_entries(item, first_id=len(category_data.animal_feed) + 1)
     )
+
 
 def _add_plant(category_data: CategoryData, item: dict) -> None:
     """Adds a plant record and its pesticide rows. Pesticide row ids run on from the last one."""

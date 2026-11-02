@@ -9,6 +9,7 @@ import sqlite3
 
 from ....food_types import PlantPesticide
 
+
 def insert(connection: sqlite3.Connection, plant_pesticides: list[PlantPesticide]) -> None:
     """Inserts all plant-pesticide association records into the plant_pesticides table."""
 

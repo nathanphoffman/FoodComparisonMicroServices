@@ -15,6 +15,7 @@ DB_VERSION_READ_PATTERN = re.compile(r"DB_VERSION:\s*'v(\d+)'")
 # Group 1 captures the prefix (DB_VERSION: 'v), group 2 captures the closing quote.
 DB_VERSION_REPLACE_PATTERN = re.compile(r"(DB_VERSION:\s*'v)\d+(')")
 
+
 def bump_version() -> str:
     """Reads DB_VERSION from next.config.ts, increments it, writes it back, and returns the new version string."""
     config_text = WEB_CONFIG.read_text(encoding=TEXT_ENCODING)

@@ -12,7 +12,7 @@ Run: python -m src.download  (from services/data-sourcing/)
 import asyncio
 from dataclasses import dataclass
 
-from playwright.async_api import async_playwright, Browser, Page
+from playwright.async_api import Browser, Page, async_playwright
 
 from .paths import OUTPUT_DIR, TEXT_ENCODING
 from .rate_limit import extract_hostname, mark_fetched, wait_for_domain_cooldown
@@ -20,12 +20,14 @@ from .sources import Source, load_sources, output_path
 
 PAGE_TIMEOUT_MS = 30_000
 
+
 @dataclass
 class Counts:
     downloaded: int = 0
     skipped_existing: int = 0
     skipped_bad_status: int = 0
     failed: int = 0
+
 
 async def download_source(
     source: Source,
@@ -43,6 +45,7 @@ async def download_source(
 
     mark_fetched(hostname, last_fetched)
     print(f"DOWNLOADED: {source.id} - {source.title}")
+
 
 async def process_sources(sources: list[Source], browser: Browser) -> Counts:
     """Downloads each source, skipping files already saved and sources with a bad status, and counts the outcomes."""
@@ -70,6 +73,7 @@ async def process_sources(sources: list[Source], browser: Browser) -> Counts:
 
     return counts
 
+
 async def _run() -> None:
     sources = load_sources()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -86,8 +90,10 @@ async def _run() -> None:
         f"Failed: {counts.failed}"
     )
 
+
 def main() -> None:
     asyncio.run(_run())
+
 
 if __name__ == "__main__":
     main()

@@ -12,6 +12,7 @@ WILD_FISH_TRAIT_FIELDS = (
     "wild_fish_lifespan_years",
 )
 
+
 def compute_wild_fish(entries: list[CropShare]) -> dict[str, float | None]:
     """Wild fish killed to make the fishmeal / fish oil in the mix, per kg of output.
 
@@ -34,12 +35,17 @@ def compute_wild_fish(entries: list[CropShare]) -> dict[str, float | None]:
         total_fish_kg += fish_kg
 
         for field_name in weighted:
-            weighted[field_name] += fish_kg * (getattr(entry.plant, field_name).weighted_average() or 0.0)
+            weighted[field_name] += fish_kg * (
+                getattr(entry.plant, field_name).weighted_average() or 0.0
+            )
 
     if total_fish_kg <= 0:
         return {"wild_fish_kg_per_kg": None, **{field_name: None for field_name in weighted}}
 
     return {
         "wild_fish_kg_per_kg": total_fish_kg,
-        **{field_name: weighted_total / total_fish_kg for field_name, weighted_total in weighted.items()},
+        **{
+            field_name: weighted_total / total_fish_kg
+            for field_name, weighted_total in weighted.items()
+        },
     }

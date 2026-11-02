@@ -12,5 +12,7 @@ export function TooltipFootnote({ children }: { children: React.ReactNode }) {
 export function ExplanationNote({ text }: { text?: string | null }) {
   if (!text) return null;
 
-  return <div className="mt-2 pt-2 border-t border-neutral-700 text-neutral-300 text-xs whitespace-normal w-80">{text}</div>;
+  return (
+    <div className="mt-2 pt-2 border-t border-neutral-700 text-neutral-300 text-xs whitespace-normal w-80">{text}</div>
+  );
 }

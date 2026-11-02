@@ -1,5 +1,5 @@
-import { scaleColor, COLOR_SCALES } from '../../../nutrition/FoodTableTargets';
-import type { DietSettings } from '../../../nutrition/FoodTableRda';
+import type { DietSettings } from "../../../nutrition/FoodTableRda";
+import { COLOR_SCALES, scaleColor } from "../../../nutrition/FoodTableTargets";
 
 const CALORIES_PER_SCALE_UNIT = 100;
 

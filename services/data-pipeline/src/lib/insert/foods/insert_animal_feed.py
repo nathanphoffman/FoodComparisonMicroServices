@@ -9,6 +9,7 @@ import sqlite3
 
 from ....food_types import AnimalFeed
 
+
 def insert(connection: sqlite3.Connection, feed_entries: list[AnimalFeed]) -> None:
     """Inserts all animal feed association records into the animal_feed table."""
 

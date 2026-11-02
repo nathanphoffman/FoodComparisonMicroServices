@@ -6,25 +6,33 @@ feed, pesticide and composite data can be joined in memory.
 from dataclasses import dataclass
 
 from .....food_types import (
-    Food, Plant, Animal, Pesticide, PlantPesticide, AnimalFeed, Composite, CompositeIngredient,
+    Animal,
+    AnimalFeed,
+    Composite,
+    CompositeIngredient,
+    Food,
+    Pesticide,
+    Plant,
+    PlantPesticide,
 )
 
 from ....load_foods import CategoryData
-from ....types.raw.raw_animal_feed import RawAnimalFeed
 from ....types.pesticides.raw_pesticide import RawPesticide
 from ....types.pesticides.raw_plant_pesticide import RawPlantPesticide
+from ....types.raw.raw_animal_feed import RawAnimalFeed
+
 
 @dataclass
 class LookupTables:
-    food_by_id:                   dict[int, Food]
-    plant_by_food_id:             dict[int, Plant]
-    plant_by_plant_id:            dict[int, Plant]
-    animal_by_food_id:            dict[int, Animal]
-    pesticide_by_id:              dict[int, RawPesticide]
+    food_by_id: dict[int, Food]
+    plant_by_food_id: dict[int, Plant]
+    plant_by_plant_id: dict[int, Plant]
+    animal_by_food_id: dict[int, Animal]
+    pesticide_by_id: dict[int, RawPesticide]
     plant_pesticides_by_plant_id: dict[int, list[RawPlantPesticide]]
-    feed_by_animal_id:            dict[int, list[RawAnimalFeed]]
-    composite_by_food_id:         dict[int, Composite]
-    composite_ingredients:        list[CompositeIngredient]
+    feed_by_animal_id: dict[int, list[RawAnimalFeed]]
+    composite_by_food_id: dict[int, Composite]
+    composite_ingredients: list[CompositeIngredient]
 
     @classmethod
     def build(cls, food_data: CategoryData, pesticides: list[Pesticide]) -> "LookupTables":
@@ -36,9 +44,12 @@ class LookupTables:
             pesticide_by_id={pesticide["id"]: RawPesticide(pesticide) for pesticide in pesticides},
             plant_pesticides_by_plant_id=_group_plant_pesticides(food_data.plant_pesticides),
             feed_by_animal_id=_group_animal_feed(food_data.animal_feed),
-            composite_by_food_id={composite["food_id"]: composite for composite in food_data.composites},
+            composite_by_food_id={
+                composite["food_id"]: composite for composite in food_data.composites
+            },
             composite_ingredients=food_data.composite_ingredients,
         )
+
 
 def _group_plant_pesticides(
     plant_pesticides: list[PlantPesticide],
@@ -47,11 +58,10 @@ def _group_plant_pesticides(
     index: dict[int, list[RawPlantPesticide]] = {}
 
     for plant_pesticide in plant_pesticides:
-        index.setdefault(plant_pesticide["plant_id"], []).append(
-            RawPlantPesticide(plant_pesticide)
-        )
+        index.setdefault(plant_pesticide["plant_id"], []).append(RawPlantPesticide(plant_pesticide))
 
     return index
+
 
 def _group_animal_feed(animal_feed: list[AnimalFeed]) -> dict[int, list[RawAnimalFeed]]:
     """Returns RawAnimalFeed wrappers grouped by animal_id."""

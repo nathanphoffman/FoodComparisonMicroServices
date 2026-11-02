@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
 const SHEET_MAX_SHARE_OF_SCREEN = 0.9;
 
@@ -24,7 +24,9 @@ export function useSheetDrag(onClose: () => void) {
       event.currentTarget.setPointerCapture(event.pointerId);
       drag.current = { startY: event.clientY, startHeight: sheetRef.current!.offsetHeight };
     },
-    onPointerMove: (event: React.PointerEvent) => { if (drag.current) setHeight(Math.max(heightAt(event), 0)); },
+    onPointerMove: (event: React.PointerEvent) => {
+      if (drag.current) setHeight(Math.max(heightAt(event), 0));
+    },
     onPointerUp: (event: React.PointerEvent) => {
       if (!drag.current) return;
       const finalHeight = heightAt(event);
@@ -32,7 +34,9 @@ export function useSheetDrag(onClose: () => void) {
 
       if (finalHeight < SHEET_CLOSE_BELOW_PX) onClose();
     },
-    onPointerCancel: () => { drag.current = null; },
+    onPointerCancel: () => {
+      drag.current = null;
+    },
   };
 
   return { sheetRef, height, handleProps };

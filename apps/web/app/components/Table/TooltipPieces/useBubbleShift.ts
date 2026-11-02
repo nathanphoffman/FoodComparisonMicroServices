@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 
 // Space kept between the bubble and the edge of the window.
 const WINDOW_MARGIN_PX = 8;
@@ -14,7 +14,7 @@ export function useBubbleShift() {
 
     if (!bubble) return;
     const previousDisplay = bubble.style.display;
-    bubble.style.display = 'block';
+    bubble.style.display = "block";
     const rect = bubble.getBoundingClientRect();
     bubble.style.display = previousDisplay;
     const overLeft = WINDOW_MARGIN_PX - rect.left;

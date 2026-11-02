@@ -5,7 +5,14 @@ Port of SourcedNumberArray.ts and SourcedNutritionalValueArray.ts.
 Confidence scores are used as weights; higher confidence pulls the average more strongly.
 """
 
-from ...food_types import AMINO_ACID_KEYS, MICRONUTRIENT_KEYS, SourcedNumber, NutritionValue, SourcedNutrition
+from ...food_types import (
+    AMINO_ACID_KEYS,
+    MICRONUTRIENT_KEYS,
+    NutritionValue,
+    SourcedNumber,
+    SourcedNutrition,
+)
+
 
 class SourcedArray:
     """Wraps list[SourcedNumber] and computes a confidence-weighted average."""
@@ -24,9 +31,11 @@ class SourcedArray:
         if total_confidence == 0:
             return None
 
-        return sum(
-            sourced["value"] * sourced["confidence"] for sourced in self._items
-        ) / total_confidence
+        return (
+            sum(sourced["value"] * sourced["confidence"] for sourced in self._items)
+            / total_confidence
+        )
+
 
 class SourcedNutritionArray:
     """Wraps list[SourcedNutrition] and computes a confidence-weighted average per field."""
@@ -68,7 +77,9 @@ class SourcedNutritionArray:
     def amino_acids(self) -> dict[str, float] | None:
         """Confidence-weighted average of each amino acid (g per g of food) any source reports, or None if none do."""
         averages = {key: self._weighted_average_for_field(key) for key in AMINO_ACID_KEYS}
-        reported = {key: float(f"{value:.6g}") for key, value in averages.items() if value is not None}
+        reported = {
+            key: float(f"{value:.6g}") for key, value in averages.items() if value is not None
+        }
 
         return reported or None
 

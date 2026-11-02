@@ -1,9 +1,12 @@
-import type { FoodDetails } from '@/lib/types';
+import type { FoodDetails } from "@/lib/types";
 
 function LoadingNotes() {
   return (
     <div className="flex items-center gap-2 text-neutral-400" role="status">
-      <span className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-500" aria-hidden="true" />
+      <span
+        className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-neutral-500"
+        aria-hidden="true"
+      />
       Loading notes…
     </div>
   );
@@ -16,7 +19,10 @@ function Notes({ notes }: { notes: string | null }) {
     <div className="space-y-3">
       <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-500">How we got these numbers</h3>
       {/* A blank line (newline, optional spaces, newline) in the notes starts a new paragraph. */}
-      {notes.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      {notes.split(/\n\s*\n/).map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
+      ))}
+
     </div>
   );
 }

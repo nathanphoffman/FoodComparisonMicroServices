@@ -14,8 +14,8 @@ from pathlib import Path
 
 from ...food_types import FOOD_TYPE_ANIMAL
 from ...paths import TEXT_ENCODING
-from ..load_foods import CATEGORY_FILES
 from ..database.regions import Region, resolve_regions
+from ..load_foods import CATEGORY_FILES
 from ..types.sourced_array import SourcedArray
 
 # Must match GWP_CH4 / GWP_N2O in services/wasm-calculations/src/calculations/emissions.rs
@@ -34,6 +34,7 @@ LEFT JOIN foods_normalized feed
        ON feed.food_id = food.food_id AND feed.is_feed = 1 AND feed.region = food.region
 WHERE  food.is_feed = 0 AND food.type = 'animal' AND food.region = ?
 """
+
 
 def check_animal_emissions(
     connection: sqlite3.Connection, data_dir: Path, regions: list[Region]
@@ -63,6 +64,7 @@ def check_animal_emissions(
 
     return warnings
 
+
 def _load_animal_items(data_dir: Path) -> list[dict]:
     """Every animal record from the category JSON files."""
     items: list[dict] = []
@@ -72,11 +74,13 @@ def _load_animal_items(data_dir: Path) -> list[dict]:
 
         if category_path.exists():
             items.extend(
-                item for item in json.loads(category_path.read_text(encoding=TEXT_ENCODING))
+                item
+                for item in json.loads(category_path.read_text(encoding=TEXT_ENCODING))
                 if item.get("type") == FOOD_TYPE_ANIMAL
             )
 
     return items
+
 
 def _published_totals(animals: list[dict], region: Region) -> dict[str, float]:
     totals: dict[str, float] = {}

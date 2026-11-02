@@ -9,6 +9,7 @@ LD50 = the dose required to kill 50% of a test population, used for bee hazard s
 from ....food_types import Pesticide
 from ..sourced_array import SourcedArray
 
+
 class RawPesticide:
     """Wraps a Pesticide record and exposes weighted averages for each ecotoxicity field."""
 

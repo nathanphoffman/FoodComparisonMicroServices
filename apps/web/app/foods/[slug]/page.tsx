@@ -1,9 +1,9 @@
-import Link from 'next/link';
-import type { Plant, Animal } from '@/lib/types';
-import { loadFood } from './loadFood';
-import { NutritionFacts, PlantFacts, AnimalFacts } from './FoodFacts';
+import Link from "next/link";
+import type { Animal, Plant } from "@/lib/types";
+import { AnimalFacts, NutritionFacts, PlantFacts } from "./FoodFacts";
+import { loadFood } from "./loadFood";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -34,8 +34,8 @@ export default async function FoodPage({ params }: Props) {
       )}
 
       <NutritionFacts nutrition={nutrition} />
-      {food.type === 'plant' && detail && <PlantFacts plant={detail as Plant} />}
-      {food.type === 'animal' && detail && <AnimalFacts animal={detail as Animal} />}
+      {food.type === "plant" && detail && <PlantFacts plant={detail as Plant} />}
+      {food.type === "animal" && detail && <AnimalFacts animal={detail as Animal} />}
     </div>
   );
 }

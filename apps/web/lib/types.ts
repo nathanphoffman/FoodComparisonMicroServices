@@ -32,15 +32,15 @@ export interface NutritionValue {
   zinc?: number;
   phosphorus?: number;
   selenium?: number;
-  ala?: number;      // omega-3 ALA, g / g
-  epa_dha?: number;  // omega-3 EPA + DHA, mg / g
+  ala?: number; // omega-3 ALA, g / g
+  epa_dha?: number; // omega-3 EPA + DHA, mg / g
 }
 
 export interface Food {
   id: number;
   slug: string;
   name: string;
-  type: 'plant' | 'animal';
+  type: "plant" | "animal";
   nutrition: ISourced<NutritionValue>[];
   human_food: 0 | 1;
   tags: string[];
@@ -70,8 +70,8 @@ export interface Plant {
   yield_fraction: ISourced<number>[] | null;
   water_per_kg: ISourced<number>[] | null;
   green_water_per_kg: ISourced<number>[] | null;
-  blue_water_per_kg:  ISourced<number>[] | null;
-  grey_water_per_kg:  ISourced<number>[] | null;
+  blue_water_per_kg: ISourced<number>[] | null;
+  grey_water_per_kg: ISourced<number>[] | null;
   soil_erosion: ISourced<number>[] | null;
   pesticide_kg_ha: ISourced<number>[] | null;
   fertilizer_kg_ha: ISourced<number>[] | null;

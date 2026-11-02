@@ -1,4 +1,4 @@
-import type { NextConfig } from 'next';
+import type { NextConfig } from "next";
 
 // API_URL points at the C# data API (ASP.NET Core).
 // In dev: http://localhost:5050
@@ -8,9 +8,9 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   // sql.js resolves its .wasm file at runtime via require.resolve, which
   // webpack can't bundle — load it straight from node_modules instead.
-  serverExternalPackages: ['sql.js'],
+  serverExternalPackages: ["sql.js"],
   env: {
-    DB_VERSION: 'v237',
+    DB_VERSION: "v237",
   },
 };
 

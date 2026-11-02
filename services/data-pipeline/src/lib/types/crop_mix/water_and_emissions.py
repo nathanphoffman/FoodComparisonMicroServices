@@ -5,6 +5,7 @@ across a crop mix, per kg of output.
 
 from .crop_share import CropShare
 
+
 def _water_per_kg(plant) -> tuple[float, float, float]:
     """A crop's (green, blue, grey) water per kg, with missing values as 0."""
     green_water = plant.green_water_per_kg.weighted_average()
@@ -17,6 +18,7 @@ def _water_per_kg(plant) -> tuple[float, float, float]:
         green_water = total_water
 
     return green_water or 0.0, blue_water or 0.0, grey_water or 0.0
+
 
 def compute_water_and_emissions(
     entries: list[CropShare],

@@ -1,4 +1,4 @@
-import { useSheetDrag } from './useSheetDrag';
+import { useSheetDrag } from "./useSheetDrag";
 
 /** On phones, the tooltip opens as a bottom sheet that scrolls; its handle drags it taller or shorter. */
 export function TooltipSheet({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
@@ -15,9 +15,7 @@ export function TooltipSheet({ onClose, children }: { onClose: () => void; child
         <div className="shrink-0 flex justify-center py-3 cursor-grab touch-none" {...handleProps}>
           <div className="w-10 h-1 rounded-full bg-neutral-500" />
         </div>
-        <div className="min-h-0 overflow-y-auto overscroll-contain px-3 pb-4">
-          {children}
-        </div>
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-3 pb-4">{children}</div>
       </div>
     </div>
   );

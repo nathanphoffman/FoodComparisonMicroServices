@@ -12,7 +12,6 @@ the foods_normalized table (the main row + an optional feed-impact row for anima
 import sqlite3
 
 from .....food_types import Pesticide
-
 from ....load_foods import CategoryData
 from ....types.food_normalized import FoodNormalized
 from ....types.raw.raw_food import RawFood
@@ -37,6 +36,7 @@ INSERT_SQL = """INSERT INTO foods_normalized (
   availability_gg, sentient_harm_explanation, land_types, category
 ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"""
 
+
 def insert(
     connection: sqlite3.Connection,
     food_data: CategoryData,
@@ -59,6 +59,7 @@ def insert(
 
         if feed_row:
             _insert_row(connection, feed_row, region)
+
 
 def _insert_row(connection: sqlite3.Connection, row: FoodNormalized, region: str) -> None:
     row.region = region

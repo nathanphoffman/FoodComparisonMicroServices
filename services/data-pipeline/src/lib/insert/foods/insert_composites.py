@@ -9,6 +9,7 @@ import sqlite3
 
 from ....food_types import Composite, CompositeIngredient
 
+
 def insert(
     connection: sqlite3.Connection,
     composites: list[Composite],
@@ -39,6 +40,7 @@ def insert(
                 _json_or_none(ingredient.get("base_kg_per_kg")),
             ),
         )
+
 
 def _json_or_none(value: list | None) -> str | None:
     return json.dumps(value) if value else None

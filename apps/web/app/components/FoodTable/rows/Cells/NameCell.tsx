@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import { Cell } from '../../../Table/Cell';
-import { isDietSlug } from '../../types/FoodTableTypes';
+import Link from "next/link";
+import { Cell } from "../../../Table/Cell";
+import { isDietSlug } from "../../types/FoodTableTypes";
 
 export function NameCell({ name, slug, onSelect }: { name: string; slug: string; onSelect: (slug: string) => void }) {
   if (isDietSlug(slug)) {
@@ -16,7 +16,7 @@ export function NameCell({ name, slug, onSelect }: { name: string; slug: string;
       {/* Opens the detail modal; modifier-clicks still open the food's own page. */}
       <Link
         href={`/foods/${slug}`}
-        onClick={event => {
+        onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
           event.preventDefault();
           onSelect(slug);

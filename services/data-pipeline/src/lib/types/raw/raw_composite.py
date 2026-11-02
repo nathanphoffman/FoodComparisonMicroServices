@@ -10,11 +10,12 @@ treat it like any other plant food.
 
 from ....food_types import Composite
 from ..crop_mix import CropShare, compute_wild_fish, summarize_crop_mix
-from .raw_plant import RawPlant
 from ..sourced_array import SourcedArray
+from .raw_plant import RawPlant
 
 SQUARE_METERS_PER_HA = 10000
 LAND_FRACTION_DECIMALS = 4
+
 
 class IngredientEntry(CropShare):
     """One ingredient: `fraction` kg per kg of product, made from `base_kg_per_kg` kg of
@@ -33,12 +34,13 @@ class IngredientEntry(CropShare):
         self.land_types = land_types
         self.availability_gg = availability_gg
 
+
 class RawComposite:
     """Wraps a Composite record and its ingredients."""
 
     def __init__(self, data: Composite, ingredients: list[IngredientEntry]) -> None:
         self.processing_emissions_per_kg = SourcedArray(data.get("processing_emissions_per_kg"))
-        self.processing_water_per_kg     = SourcedArray(data.get("processing_water_per_kg"))
+        self.processing_water_per_kg = SourcedArray(data.get("processing_water_per_kg"))
         self._ingredients = ingredients
 
     def normalized_fields(self) -> dict[str, float | None]:
@@ -46,7 +48,10 @@ class RawComposite:
         fields (erosion, fertilizer …) are land-weighted averages over the ingredients."""
 
         totals = summarize_crop_mix(self._ingredients)
-        yield_kg_per_ha = SQUARE_METERS_PER_HA / totals.land_square_meters if totals.land_square_meters else None
+        yield_kg_per_ha = (
+            SQUARE_METERS_PER_HA / totals.land_square_meters if totals.land_square_meters else None
+        )
+
         emissions = totals.emissions + (self.processing_emissions_per_kg.weighted_average() or 0.0)
         blue_water = totals.blue_water + (self.processing_water_per_kg.weighted_average() or 0.0)
 
@@ -54,19 +59,19 @@ class RawComposite:
             return value_per_kg * yield_kg_per_ha if value_per_kg and yield_kg_per_ha else None
 
         return {
-            "yield_kg_ha":               yield_kg_per_ha,
-            "yield_fraction":            1.0,
-            "water_per_kg":              (totals.green_water + blue_water + totals.grey_water) or None,
-            "green_water_per_kg":        totals.green_water or None,
-            "blue_water_per_kg":         blue_water or None,
-            "grey_water_per_kg":         totals.grey_water or None,
-            "soil_erosion":              per_ha(totals.soil_erosion),
-            "pesticide_kg_ha":           per_ha(totals.pesticide_kg_per_kg),
-            "fertilizer_kg_ha":          per_ha(totals.fertilizer),
-            "emissions_per_kg":          emissions or None,
-            "tillage_events_per_year":   per_ha(totals.tillage),
-            "co2_capture_kg_ha_yr":      per_ha(totals.carbon_capture),
-            "land_m2_per_kg":            totals.land_square_meters or None,
+            "yield_kg_ha": yield_kg_per_ha,
+            "yield_fraction": 1.0,
+            "water_per_kg": (totals.green_water + blue_water + totals.grey_water) or None,
+            "green_water_per_kg": totals.green_water or None,
+            "blue_water_per_kg": blue_water or None,
+            "grey_water_per_kg": totals.grey_water or None,
+            "soil_erosion": per_ha(totals.soil_erosion),
+            "pesticide_kg_ha": per_ha(totals.pesticide_kg_per_kg),
+            "fertilizer_kg_ha": per_ha(totals.fertilizer),
+            "emissions_per_kg": emissions or None,
+            "tillage_events_per_year": per_ha(totals.tillage),
+            "co2_capture_kg_ha_yr": per_ha(totals.carbon_capture),
+            "land_m2_per_kg": totals.land_square_meters or None,
             **totals.pesticide_paf_fields(),
             **compute_wild_fish(self._ingredients),
         }
@@ -91,7 +96,11 @@ class RawComposite:
         if total_area <= 0:
             return None
 
-        return {land_type: round(value / total_area, LAND_FRACTION_DECIMALS) for land_type, value in totals.items() if value > 0}
+        return {
+            land_type: round(value / total_area, LAND_FRACTION_DECIMALS)
+            for land_type, value in totals.items()
+            if value > 0
+        }
 
     def availability_gg(self, own_availability_gg: float | None) -> float | None:
         """Geometric mean of the product's own supply and its ingredients' supply.
@@ -103,10 +112,17 @@ class RawComposite:
         Falls back to whichever side exists.
         """
 
-        weighted = [(ingredient.fraction, ingredient.availability_gg) for ingredient in self._ingredients if ingredient.availability_gg]
+        weighted = [
+            (ingredient.fraction, ingredient.availability_gg)
+            for ingredient in self._ingredients
+            if ingredient.availability_gg
+        ]
+
         total_fraction = sum(fraction for fraction, _ in weighted)
         ingredient_gg = (
-            sum(fraction * gg for fraction, gg in weighted) / total_fraction if total_fraction else None
+            sum(fraction * gg for fraction, gg in weighted) / total_fraction
+            if total_fraction
+            else None
         )
 
         if own_availability_gg and ingredient_gg:

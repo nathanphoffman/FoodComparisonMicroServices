@@ -1,4 +1,4 @@
-import { Cell } from '../../../Table/Cell';
+import { Cell } from "../../../Table/Cell";
 
 /** Grey dash shown in a cell when there is no value. */
 export function EmptyValue() {

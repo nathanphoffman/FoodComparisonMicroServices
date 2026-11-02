@@ -1,5 +1,5 @@
-import { getNormalizedDb, rowsToObjects } from '@/lib/db';
-import type { Food } from '@/lib/types';
+import { getNormalizedDb, rowsToObjects } from "@/lib/db";
+import type { Food } from "@/lib/types";
 
 // The foods tagged "common" in the world region, with the columns the foods list needs.
 const COMMON_FOODS_QUERY = `SELECT food_id, is_feed, slug, name, type, tags, human_food,

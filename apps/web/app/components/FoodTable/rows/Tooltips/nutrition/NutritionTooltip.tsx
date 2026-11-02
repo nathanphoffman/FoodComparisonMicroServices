@@ -1,9 +1,9 @@
-import type { NutritionDetail } from '../../../types/FoodTableTypes';
-import { DEFAULT_NUTRIENT_STANDARD, type DietSettings, type NutrientStandard } from '../../../nutrition/FoodTableRda';
-import { Tooltip } from '../../../../Table/Tooltip';
-import { MacroSection } from './MacroSection';
-import { MicronutrientSection } from './MicronutrientSection';
-import { AminoAcidSection } from './AminoAcidSection';
+import { Tooltip } from "../../../../Table/Tooltip";
+import { DEFAULT_NUTRIENT_STANDARD, type DietSettings, type NutrientStandard } from "../../../nutrition/FoodTableRda";
+import type { NutritionDetail } from "../../../types/FoodTableTypes";
+import { AminoAcidSection } from "./AminoAcidSection";
+import { MacroSection } from "./MacroSection";
+import { MicronutrientSection } from "./MicronutrientSection";
 
 // diet (diet row only) holds the user's whole-day calories, sex and age. Calories scale the per-100-calorie
 // amounts up to the whole day, so 10% per 100 cal on a 2000 cal diet reads (200%); sex and age pick
@@ -22,9 +22,5 @@ export function NutritionDetailContent({ detail, diet, standard = DEFAULT_NUTRIE
 }
 
 export function NutritionTooltip({ children, ...props }: Props & { children: React.ReactNode }) {
-  return (
-    <Tooltip content={<NutritionDetailContent {...props} />}>
-      {children}
-    </Tooltip>
-  );
+  return <Tooltip content={<NutritionDetailContent {...props} />}>{children}</Tooltip>;
 }

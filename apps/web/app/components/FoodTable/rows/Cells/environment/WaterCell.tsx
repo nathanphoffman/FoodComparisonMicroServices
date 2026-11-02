@@ -1,13 +1,21 @@
-import type { WaterDetail } from '../../../types/FoodTableTypes';
-import { getColor } from '../../FoodTableStyles';
-import { WaterTooltip } from '../../Tooltips/WaterTooltip';
-import { ValueCell } from '../ValueCell';
+import type { WaterDetail } from "../../../types/FoodTableTypes";
+import { getColor } from "../../FoodTableStyles";
+import { WaterTooltip } from "../../Tooltips/WaterTooltip";
+import { ValueCell } from "../ValueCell";
 
 function WaterValue({ value }: { value: number }) {
-  return <span className={getColor('water', value)}>{value.toLocaleString()}</span>;
+  return <span className={getColor("water", value)}>{value.toLocaleString()}</span>;
 }
 
-export function WaterCell({ value, detail, referenceTotal, divisor, unit, greenWaterWeight, greyWaterWeight }: {
+export function WaterCell({
+  value,
+  detail,
+  referenceTotal,
+  divisor,
+  unit,
+  greenWaterWeight,
+  greyWaterWeight,
+}: {
   value: number | null;
   detail?: WaterDetail;
   referenceTotal?: number | null;
@@ -20,8 +28,8 @@ export function WaterCell({ value, detail, referenceTotal, divisor, unit, greenW
 
   return (
     <ValueCell value={value}>
-      {water => hasBreakdown
-        ? (
+      {(water) =>
+        hasBreakdown ? (
           <WaterTooltip
             detail={detail!}
             referenceTotal={referenceTotal ?? null}
@@ -32,9 +40,9 @@ export function WaterCell({ value, detail, referenceTotal, divisor, unit, greenW
           >
             <WaterValue value={water} />
           </WaterTooltip>
+        ) : (
+          <WaterValue value={water} />
         )
-
-        : <WaterValue value={water} />
       }
 
     </ValueCell>

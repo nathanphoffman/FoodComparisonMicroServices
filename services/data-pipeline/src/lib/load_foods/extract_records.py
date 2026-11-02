@@ -3,13 +3,15 @@ extract_records.py — splits one flat JSON food item into the separate food, an
 plant, feed and pesticide records the insert functions expect.
 """
 
-from ...food_types import Food, Animal, Plant, AnimalFeed, PlantPesticide
+from ...food_types import Animal, AnimalFeed, Food, Plant, PlantPesticide
 from .category_keys import ANIMAL_KEYS, FOOD_KEYS, PLANT_KEYS
+
 
 def extract_food_base(item: dict) -> Food:
     """Extracts only the base food fields from a flat JSON item."""
 
     return {field_name: item[field_name] for field_name in FOOD_KEYS if field_name in item}  # type: ignore[return-value]
+
 
 def extract_animal_record(item: dict) -> Animal:
     """Extracts animal-specific fields from a flat JSON item."""
@@ -24,6 +26,7 @@ def extract_animal_record(item: dict) -> Animal:
 
     return animal_record  # type: ignore[return-value]
 
+
 def extract_plant_record(item: dict) -> Plant:
     """Extracts plant-specific fields from a flat JSON item."""
     plant_record: dict = {"id": item["id"], "food_id": item["id"]}
@@ -32,6 +35,7 @@ def extract_plant_record(item: dict) -> Plant:
         plant_record[field_name] = item.get(field_name)
 
     return plant_record  # type: ignore[return-value]
+
 
 def extract_animal_feed_entries(item: dict, first_id: int) -> list[AnimalFeed]:
     """Extracts animal feed associations from a flat JSON item, numbered from first_id."""
@@ -45,6 +49,7 @@ def extract_animal_feed_entries(item: dict, first_id: int) -> list[AnimalFeed]:
         }
         for position, feed_entry in enumerate(item.get("feed") or [])
     ]
+
 
 def extract_plant_pesticide_entries(item: dict, first_id: int) -> list[PlantPesticide]:
     """Extracts plant-pesticide associations from a flat JSON item, numbered from first_id."""

@@ -23,10 +23,12 @@ REGIONS: list[Region] = ["world", "us", "avg"]
 
 US_TAG = "US"
 
+
 def resolve_regions(data: Any, region: Region) -> Any:
     """Returns a deep copy of data with every sourced array resolved for the given region."""
 
     return _resolve(copy.deepcopy(data), region)
+
 
 def _resolve(node: Any, region: Region) -> Any:
     """Walks lists / dicts / dataclass-like objects and resolves sourced arrays in place."""
@@ -46,12 +48,14 @@ def _resolve(node: Any, region: Region) -> Any:
 
     return node
 
+
 def _is_sourced_array(node: list) -> bool:
     """True if the list is a non-empty array of {value, confidence, ...} objects."""
 
     return bool(node) and all(
         isinstance(item, dict) and "value" in item and "confidence" in item for item in node
     )
+
 
 def _resolve_sourced_array(items: list[dict], region: Region) -> list[dict]:
     """Filters or collapses one sourced array for the given region."""
@@ -80,6 +84,7 @@ def _resolve_sourced_array(items: list[dict], region: Region) -> list[dict]:
         {"value": _weighted_average(world_items), "confidence": 1, "region": "world"},
         {"value": _weighted_average(us_items), "confidence": 1, "region": US_TAG},
     ]
+
 
 def _weighted_average(items: list[dict]) -> float:
     """Confidence-weighted average of numeric sourced values."""

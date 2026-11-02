@@ -2,9 +2,10 @@
 composites.py — builds composite food records and their ingredient rows.
 """
 
-from ...food_types import Food, Plant, Composite, CompositeIngredient
+from ...food_types import Composite, CompositeIngredient, Food, Plant
 from ..checks.validate import assert_composite_ingredients
 from .category_keys import COMPOSITE_KEYS
+
 
 def extract_composites(
     composite_items: list[dict], foods: list[Food], plants: list[Plant]
@@ -22,9 +23,12 @@ def extract_composites(
         composites.append(_composite_record(item))
 
         for ingredient in item["ingredients"]:
-            ingredients.append(_ingredient_row(item, ingredient, food_by_slug, next_id=len(ingredients) + 1))
+            ingredients.append(
+                _ingredient_row(item, ingredient, food_by_slug, next_id=len(ingredients) + 1)
+            )
 
     return composites, ingredients
+
 
 def _composite_record(item: dict) -> Composite:
     composite: dict = {"id": item["id"], "food_id": item["id"]}
@@ -33,6 +37,7 @@ def _composite_record(item: dict) -> Composite:
         composite[field_name] = item.get(field_name)
 
     return composite  # type: ignore[return-value]
+
 
 def _ingredient_row(
     item: dict, ingredient: dict, food_by_slug: dict[str, Food], next_id: int

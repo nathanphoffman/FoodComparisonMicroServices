@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 // Matches Tailwind's `md` breakpoint (768px) — below it counts as mobile.
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -7,17 +7,17 @@ const MOBILE_QUERY = "(max-width: 767px)";
 // updates to the real value after mount and on resize.
 
 export function useIsMobile(): boolean {
-    const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-    useEffect(() => {
-        const media = window.matchMedia(MOBILE_QUERY);
-        setIsMobile(media.matches);
+  useEffect(() => {
+    const media = window.matchMedia(MOBILE_QUERY);
+    setIsMobile(media.matches);
 
-        const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
-        media.addEventListener("change", onChange);
+    const onChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+    media.addEventListener("change", onChange);
 
-        return () => media.removeEventListener("change", onChange);
-    }, []);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
 
-    return isMobile;
+  return isMobile;
 }

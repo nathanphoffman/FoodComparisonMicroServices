@@ -24,12 +24,14 @@ BEE_PROBIT_SLOPE = -1.2816 / math.log10(0.4)
 # kg_ha / this rate makes a light spray count for less than a heavy one.
 PAF_REFERENCE_KG_HA = 1.0
 
+
 class PesticideAssociation:
     """Pairs a plant's pesticide usage record with its full pesticide data."""
 
     def __init__(self, plant_pesticide: RawPlantPesticide, pesticide: RawPesticide) -> None:
         self.plant_pesticide = plant_pesticide
         self.pesticide = pesticide
+
 
 def pesticide_kg_per_kg_food(
     associations: list[PesticideAssociation], average_yield_kg_per_ha: float | None
@@ -47,6 +49,7 @@ def pesticide_kg_per_kg_food(
     )
 
     return total_pesticide_kg_per_kg or None
+
 
 def dose_scaled_affected_fraction(
     associations: list[PesticideAssociation], paf_attribute_name: str
@@ -75,6 +78,7 @@ def dose_scaled_affected_fraction(
 
     return 1.0 - surviving_fraction if found_any else None
 
+
 def bee_mortality_fraction(associations: list[PesticideAssociation]) -> float | None:
     """Fraction of foraging bees on the crop killed by its pesticide applications (0-1).
 
@@ -102,6 +106,7 @@ def bee_mortality_fraction(associations: list[PesticideAssociation]) -> float | 
         surviving_fraction *= 1.0 - _bee_mortality(kg_per_ha, bee_ld50)
 
     return 1.0 - surviving_fraction if found_any else None
+
 
 def _bee_mortality(kg_per_ha: float, bee_ld50: float) -> float:
     """Fraction of bees killed by one compound sprayed at kg_per_ha."""

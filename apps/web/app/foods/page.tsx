@@ -1,8 +1,8 @@
-import Link from 'next/link';
-import { loadCommonFoods } from '@/lib/queries/commonFoods';
-import type { Food } from '@/lib/types';
+import Link from "next/link";
+import { loadCommonFoods } from "@/lib/queries/commonFoods";
+import type { Food } from "@/lib/types";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 function FoodLinks({ title, foods }: { title: string; foods: Food[] }) {
   return (
@@ -26,8 +26,8 @@ export default async function FoodsPage() {
   return (
     <div>
       <h1>Foods</h1>
-      <FoodLinks title="Plants" foods={foods.filter((food) => food.type === 'plant')} />
-      <FoodLinks title="Animals" foods={foods.filter((food) => food.type === 'animal')} />
+      <FoodLinks title="Plants" foods={foods.filter((food) => food.type === "plant")} />
+      <FoodLinks title="Animals" foods={foods.filter((food) => food.type === "animal")} />
     </div>
   );
 }

@@ -5,11 +5,12 @@ for one food from the lookup tables.
 
 from .....food_types import CompositeIngredient, Plant
 from ....types.pesticides.pesticide_impact import PesticideAssociation
-from ....types.raw.raw_animal import RawAnimal, FeedEntry
-from ....types.raw.raw_composite import RawComposite, IngredientEntry
+from ....types.raw.raw_animal import FeedEntry, RawAnimal
+from ....types.raw.raw_composite import IngredientEntry, RawComposite
 from ....types.raw.raw_plant import RawPlant
 from ....types.sourced_array import SourcedArray
 from .lookup_tables import LookupTables
+
 
 def build_raw_plant(plant_data: Plant | None, tables: LookupTables) -> RawPlant | None:
     """Builds a RawPlant with its pesticide usage, or None when there is no plant record."""
@@ -24,6 +25,7 @@ def build_raw_plant(plant_data: Plant | None, tables: LookupTables) -> RawPlant 
     ]
 
     return RawPlant(plant_data, pesticide_associations)
+
 
 def build_raw_animal(food_id: int, tables: LookupTables) -> RawAnimal | None:
     """Builds a RawAnimal with its feed crops, or None if the food has no animal record.
@@ -44,6 +46,7 @@ def build_raw_animal(food_id: int, tables: LookupTables) -> RawAnimal | None:
 
     return RawAnimal(animal_data, feed_entries)
 
+
 def build_raw_composite(food_id: int, tables: LookupTables) -> RawComposite | None:
     """Builds a RawComposite for the given food_id, or None if the food isn't a composite."""
     composite = tables.composite_by_food_id.get(food_id)
@@ -63,6 +66,7 @@ def build_raw_composite(food_id: int, tables: LookupTables) -> RawComposite | No
             entries.append(entry)
 
     return RawComposite(composite, entries)
+
 
 def _build_ingredient_entry(
     ingredient: CompositeIngredient, tables: LookupTables

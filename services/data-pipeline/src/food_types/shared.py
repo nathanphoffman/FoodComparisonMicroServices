@@ -4,13 +4,15 @@ shared.py — the pieces every record type is built from: a sourced number, nutr
 TypedDicts, so they map cleanly to/from JSON without extra parsing.
 """
 
-from typing import TypedDict, Literal, NotRequired
+from typing import Literal, NotRequired, TypedDict
+
 
 class SourcedNumber(TypedDict):
     value: float
     source_id: int
     confidence: int
     region: NotRequired[Literal["US", "world"]]  # optional; untagged values count as world
+
 
 class NutritionValue(TypedDict):
     calories: float
@@ -41,7 +43,7 @@ class NutritionValue(TypedDict):
     zinc: NotRequired[float]
     phosphorus: NotRequired[float]
     selenium: NotRequired[float]
-    ala: NotRequired[float]      # omega-3 ALA, g / g food
+    ala: NotRequired[float]  # omega-3 ALA, g / g food
     epa_dha: NotRequired[float]  # omega-3 EPA + DHA combined, mg / g food
 
     # amino acids, g per g of food; absent when the source doesn't report them (keys in AMINO_ACID_KEYS)
@@ -64,21 +66,51 @@ class NutritionValue(TypedDict):
     proline: NotRequired[float]
     serine: NotRequired[float]
 
+
 MICRONUTRIENT_KEYS = (
-    "vitamin_a", "vitamin_c", "vitamin_d", "vitamin_e", "vitamin_k",
-    "folate", "vitamin_b12", "vitamin_b6",
-    "calcium", "iron", "magnesium", "potassium", "zinc", "phosphorus", "selenium",
-    "ala", "epa_dha",
+    "vitamin_a",
+    "vitamin_c",
+    "vitamin_d",
+    "vitamin_e",
+    "vitamin_k",
+    "folate",
+    "vitamin_b12",
+    "vitamin_b6",
+    "calcium",
+    "iron",
+    "magnesium",
+    "potassium",
+    "zinc",
+    "phosphorus",
+    "selenium",
+    "ala",
+    "epa_dha",
 )
 
 # All 18 amino acids USDA reports, g per g of food. The nine essential ones (histidine,
 # isoleucine, leucine, lysine, methionine + cystine, phenylalanine + tyrosine, threonine,
 # tryptophan, valine) drive the Nutrition score's protein-quality adjustment.
 AMINO_ACID_KEYS = (
-    "tryptophan", "threonine", "isoleucine", "leucine", "lysine", "methionine", "cystine",
-    "phenylalanine", "tyrosine", "valine", "histidine",
-    "arginine", "alanine", "aspartic_acid", "glutamic_acid", "glycine", "proline", "serine",
+    "tryptophan",
+    "threonine",
+    "isoleucine",
+    "leucine",
+    "lysine",
+    "methionine",
+    "cystine",
+    "phenylalanine",
+    "tyrosine",
+    "valine",
+    "histidine",
+    "arginine",
+    "alanine",
+    "aspartic_acid",
+    "glutamic_acid",
+    "glycine",
+    "proline",
+    "serine",
 )
+
 
 class SourcedNutrition(TypedDict):
     value: NutritionValue

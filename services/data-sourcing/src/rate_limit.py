@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 
 DOMAIN_DELAY_SECONDS = 2.0
 
+
 def extract_hostname(url: str) -> str:
     try:
         return urlparse(url).hostname or url
@@ -18,6 +19,7 @@ def extract_hostname(url: str) -> str:
         print(f"Could not read the hostname from {url}: {exc}", file=sys.stderr)
 
         return url
+
 
 async def wait_for_domain_cooldown(
     hostname: str,
@@ -32,6 +34,7 @@ async def wait_for_domain_cooldown(
 
     if elapsed < DOMAIN_DELAY_SECONDS:
         await asyncio.sleep(DOMAIN_DELAY_SECONDS - elapsed)
+
 
 def mark_fetched(hostname: str, last_fetched: dict[str, float]) -> None:
     last_fetched[hostname] = time.monotonic()

@@ -3,7 +3,9 @@ export function FoodDetailHeader({ name, titleId, onClose }: { name: string; tit
   return (
     <div className="flex items-start justify-between gap-4 border-b border-neutral-100 px-5 py-4">
       <div>
-        <h2 id={titleId} className="text-base font-semibold text-neutral-900">{name}</h2>
+        <h2 id={titleId} className="text-base font-semibold text-neutral-900">
+          {name}
+        </h2>
         <p className="mt-0.5 text-xs text-neutral-500">Click a figure for sourcing</p>
       </div>
       <button

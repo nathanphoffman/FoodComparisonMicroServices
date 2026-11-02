@@ -9,13 +9,13 @@ Produces two FoodNormalized rows per animal food:
 from typing import TYPE_CHECKING
 
 from ....food_types import Food
-from ..sourced_array import SourcedArray, SourcedNutritionArray
 from ..food_normalized import FoodNormalized
+from ..sourced_array import SourcedArray, SourcedNutritionArray
 
 if TYPE_CHECKING:
-    from .raw_plant import RawPlant
     from .raw_animal import RawAnimal
     from .raw_composite import RawComposite
+    from .raw_plant import RawPlant
 
 # Null-out dicts for foods that have no plant or no animal record.
 # yield_fraction is intentionally absent from both: it is supplied by whichever
@@ -23,21 +23,39 @@ if TYPE_CHECKING:
 _NULL_PLANT_FIELDS = dict(
     yield_kg_ha=None,
     water_per_kg=None,
-    green_water_per_kg=None, blue_water_per_kg=None, grey_water_per_kg=None,
-    soil_erosion=None, pesticide_kg_ha=None, fertilizer_kg_ha=None,
-    emissions_per_kg=None, tillage_events_per_year=None, co2_capture_kg_ha_yr=None,
-    pesticide_freshwater_paf=None, pesticide_terrestrial_paf=None,
-    pesticide_insect_paf=None, pesticide_bee_hazard=None,
-    pesticide_kg_per_kg_food=None, land_m2_per_kg=None,
+    green_water_per_kg=None,
+    blue_water_per_kg=None,
+    grey_water_per_kg=None,
+    soil_erosion=None,
+    pesticide_kg_ha=None,
+    fertilizer_kg_ha=None,
+    emissions_per_kg=None,
+    tillage_events_per_year=None,
+    co2_capture_kg_ha_yr=None,
+    pesticide_freshwater_paf=None,
+    pesticide_terrestrial_paf=None,
+    pesticide_insect_paf=None,
+    pesticide_bee_hazard=None,
+    pesticide_kg_per_kg_food=None,
+    land_m2_per_kg=None,
 )
 
 _NULL_ANIMAL_FIELDS = dict(
-    neuron_count=None, weight_kg=None, lifetime_output_kg=None,
-    offspring_deaths_per_animal=None, offspring_captivity_years=None,
-    pasture_ha_per_kg_output=None, pasture_green_water_l_per_ha=None,
-    native_fraction=None, bycatch_amount=None, bycatch_food_slug=None,
-    ch4_kg_per_kg_output=None, n2o_kg_per_kg_output=None, co2_kg_per_kg_output=None,
+    neuron_count=None,
+    weight_kg=None,
+    lifetime_output_kg=None,
+    offspring_deaths_per_animal=None,
+    offspring_captivity_years=None,
+    pasture_ha_per_kg_output=None,
+    pasture_green_water_l_per_ha=None,
+    native_fraction=None,
+    bycatch_amount=None,
+    bycatch_food_slug=None,
+    ch4_kg_per_kg_output=None,
+    n2o_kg_per_kg_output=None,
+    co2_kg_per_kg_output=None,
 )
+
 
 class RawFood:
     """Combines a food record with its optional plant and animal data for normalization."""
@@ -149,8 +167,16 @@ class RawFood:
             type=self._data["type"],
             tags=self._data["tags"],
             human_food=self._data["human_food"],
-            calories=None, fat=None, sat_fat=None, protein=None, fiber=None,
-            sodium=None, carbs=None, sugar=None, cholesterol=None, trans_fat=None,
+            calories=None,
+            fat=None,
+            sat_fat=None,
+            protein=None,
+            fiber=None,
+            sodium=None,
+            carbs=None,
+            sugar=None,
+            cholesterol=None,
+            trans_fat=None,
             **feed_fields,
             **_NULL_ANIMAL_FIELDS,
             availability_gg=None,

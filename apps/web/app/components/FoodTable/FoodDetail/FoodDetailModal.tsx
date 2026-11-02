@@ -1,17 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import type { RawFood } from '../types/FoodTableTypes';
-import type { ScoredRow } from '../types/FoodTableTypes';
-import { FIGURES, type FigureKey } from './figures/FoodDetailFigures';
-import type { MathContext } from './figures/math/FoodDetailMath';
-import { FigureTile } from './figures/FigureTile';
-import { NotesSection } from './FoodNotes';
-import { FoodDetailHeader } from './FoodDetailHeader';
-import { useFoodDetails } from './useFoodDetails';
-import { useModalLock } from './useModalLock';
+import { useState } from "react";
+import type { RawFood, ScoredRow } from "../types/FoodTableTypes";
+import { FoodDetailHeader } from "./FoodDetailHeader";
+import { NotesSection } from "./FoodNotes";
+import { FigureTile } from "./figures/FigureTile";
+import { FIGURES, type FigureKey } from "./figures/FoodDetailFigures";
+import type { MathContext } from "./figures/math/FoodDetailMath";
+import { useFoodDetails } from "./useFoodDetails";
+import { useModalLock } from "./useModalLock";
 
-const TITLE_ID = 'food-detail-title';
+const TITLE_ID = "food-detail-title";
 
 type Props = {
   food: RawFood;
@@ -45,7 +44,7 @@ export function FoodDetailModal({ food, scoredRow, labels, mathContext, onClose 
 
         <div className="overflow-y-auto px-5 py-4">
           <div className="space-y-1.5">
-            {FIGURES.map(figure => (
+            {FIGURES.map((figure) => (
               <FigureTile
                 key={figure.key}
                 figure={figure}

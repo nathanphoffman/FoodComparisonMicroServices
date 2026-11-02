@@ -5,6 +5,7 @@ per kg of output.
 
 from .crop_share import CropShare
 
+
 class AreaWeightedFraction:
     """Running average of a per-crop fraction, weighted by each crop's hectares.
     Crops with no value for the fraction are left out of both sides."""
@@ -23,6 +24,7 @@ class AreaWeightedFraction:
     def average(self) -> float | None:
         return self._weighted_sum / self._total_area_ha if self._total_area_ha else None
 
+
 def _cropland_ha_per_kg_output(entry: CropShare) -> float | None:
     """Hectares of cropland per kg of animal output, used as the aggregation weight so that
     the resulting average PAF matches what you'd get by summing per-crop impacts."""
@@ -33,6 +35,7 @@ def _cropland_ha_per_kg_output(entry: CropShare) -> float | None:
         return None
 
     return entry.ratio / average_yield
+
 
 def compute_pesticide_paf_impacts(
     entries: list[CropShare],

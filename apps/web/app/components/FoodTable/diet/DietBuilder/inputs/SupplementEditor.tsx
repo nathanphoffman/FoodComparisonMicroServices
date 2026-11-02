@@ -1,64 +1,86 @@
-import { Slider } from '../../../../Inputs/Slider';
-import { SliderRow } from '../../../../Inputs/SliderRow';
-import { MICRONUTRIENT_INFO } from '../../../nutrition/FoodTableCalculations';
-import { MICRONUTRIENT_KEYS, type MicronutrientKey } from '../../../types/FoodTableTypes';
-import { dailyNeeds, type NutrientStandard } from '../../../nutrition/FoodTableRda';
-import { MultivitaminForm } from './MultivitaminForm';
-import { SupplementRow } from './SupplementRow';
-import { DEFAULT_PILLS_PER_WEEK, type Saved, type Supplement } from '../logic/DietSaved';
+import { Slider } from "../../../../Inputs/Slider";
+import { SliderRow } from "../../../../Inputs/SliderRow";
+import { MICRONUTRIENT_INFO } from "../../../nutrition/FoodTableCalculations";
+import { dailyNeeds, type NutrientStandard } from "../../../nutrition/FoodTableRda";
+import { MICRONUTRIENT_KEYS, type MicronutrientKey } from "../../../types/FoodTableTypes";
+import { DEFAULT_PILLS_PER_WEEK, type Saved, type Supplement } from "../logic/DietSaved";
+import { MultivitaminForm } from "./MultivitaminForm";
+import { SupplementRow } from "./SupplementRow";
 
 const PILL_ABSORPTION_STEP = 5;
-const PILL_ABSORPTION_HELP = "The share of each pill's dose your body absorbs. Applied to every supplement, on top of the per-sitting limit for B12, calcium and vitamin C.";
+const PILL_ABSORPTION_HELP =
+  "The share of each pill's dose your body absorbs. Applied to every supplement, on top of the per-sitting limit for B12, calcium and vitamin C.";
 
 type Props = {
-    saved: Saved;
+  saved: Saved;
 
-    /** Whose recommended intakes a supplement's % RDA is measured against. */
-    standard: NutrientStandard;
-    onChange: (patch: Partial<Saved>) => void;
+  /** Whose recommended intakes a supplement's % RDA is measured against. */
+  standard: NutrientStandard;
+  onChange: (patch: Partial<Saved>) => void;
 };
 
 /** Adds, edits and removes the vitamins and minerals taken as pills, and sets how much of each pill is absorbed. */
 export function SupplementEditor({ saved, standard, onChange }: Props) {
-    const needs = dailyNeeds(standard, saved.sex, saved.age, saved.weightLb);
+  const needs = dailyNeeds(standard, saved.sex, saved.age, saved.weightLb);
 
-    const setSupplements = (supplements: Supplement[]) => onChange({ supplements });
+  const setSupplements = (supplements: Supplement[]) => onChange({ supplements });
 
-    function addOne(key: MicronutrientKey) {
-        setSupplements([...saved.supplements, { key, dose: MICRONUTRIENT_INFO[key].dailyValue, perWeek: DEFAULT_PILLS_PER_WEEK }]);
-    }
+  function addOne(key: MicronutrientKey) {
+    setSupplements([
+      ...saved.supplements,
+      { key, dose: MICRONUTRIENT_INFO[key].dailyValue, perWeek: DEFAULT_PILLS_PER_WEEK },
+    ]);
+  }
 
-    return (
-        <div className="flex flex-col gap-1.5 text-sm text-neutral-700">
-            <div className="flex flex-wrap items-center gap-2">
-                <span>Vitamins & supplements</span>
-                <select
-                    value=""
-                    onChange={event => { if (event.target.value) addOne(event.target.value as MicronutrientKey); }}
-                    aria-label="Add a vitamin or mineral"
-                    className="border border-neutral-200 rounded px-2 py-1 text-sm text-neutral-700 bg-white"
-                >
-                    <option value="">Add a vitamin…</option>
-                    {MICRONUTRIENT_KEYS.map(key => (
-                        <option key={key} value={key}>{MICRONUTRIENT_INFO[key].label}</option>
-                    ))}
+  return (
+    <div className="flex flex-col gap-1.5 text-sm text-neutral-700">
+      <div className="flex flex-wrap items-center gap-2">
+        <span>Vitamins & supplements</span>
+        <select
+          value=""
+          onChange={(event) => {
+            if (event.target.value) addOne(event.target.value as MicronutrientKey);
+          }}
 
-                </select>
-            </div>
-            <MultivitaminForm dailyNeeds={needs} onAdd={added => setSupplements([...saved.supplements, ...added])} />
-            <SliderRow label={`Pill absorption: ${saved.pillAbsorption}%`} title={PILL_ABSORPTION_HELP}>
-                <Slider min={0} max={100} step={PILL_ABSORPTION_STEP} value={saved.pillAbsorption} onChange={pillAbsorption => onChange({ pillAbsorption })} />
-            </SliderRow>
-            {saved.supplements.map((supplement, index) => (
-                <SupplementRow
-                    key={index}
-                    supplement={supplement}
-                    dailyNeed={needs[supplement.key]}
-                    onChange={patch => setSupplements(saved.supplements.map((existing, position) => position === index ? { ...existing, ...patch } : existing))}
-                    onRemove={() => setSupplements(saved.supplements.filter((_, position) => position !== index))}
-                />
-            ))}
+          aria-label="Add a vitamin or mineral"
+          className="border border-neutral-200 rounded px-2 py-1 text-sm text-neutral-700 bg-white"
+        >
+          <option value="">Add a vitamin…</option>
+          {MICRONUTRIENT_KEYS.map((key) => (
+            <option key={key} value={key}>
+              {MICRONUTRIENT_INFO[key].label}
+            </option>
+          ))}
 
-        </div>
-    );
+        </select>
+      </div>
+      <MultivitaminForm dailyNeeds={needs} onAdd={(added) => setSupplements([...saved.supplements, ...added])} />
+      <SliderRow label={`Pill absorption: ${saved.pillAbsorption}%`} title={PILL_ABSORPTION_HELP}>
+        <Slider
+          min={0}
+          max={100}
+          step={PILL_ABSORPTION_STEP}
+          value={saved.pillAbsorption}
+          onChange={(pillAbsorption) => onChange({ pillAbsorption })}
+        />
+      </SliderRow>
+      {saved.supplements.map((supplement, index) => (
+        <SupplementRow
+          key={index}
+          supplement={supplement}
+          dailyNeed={needs[supplement.key]}
+          onChange={(patch) =>
+            setSupplements(
+              saved.supplements.map((existing, position) =>
+                position === index ? { ...existing, ...patch } : existing,
+              ),
+            )
+          }
+
+          onRemove={() => setSupplements(saved.supplements.filter((_, position) => position !== index))}
+        />
+      ))}
+
+    </div>
+  );
 }

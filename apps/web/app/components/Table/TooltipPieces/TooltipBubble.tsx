@@ -14,8 +14,8 @@ export function TooltipBubble({ bubbleRef, shift, pinned, children }: Props) {
   return (
     <div
       ref={bubbleRef}
-      style={{ '--shift': `${shift}px` } as React.CSSProperties}
-      className={`pointer-events-none z-20 hidden md:group-hover/tip:block ${pinned ? 'md:block' : ''} md:absolute md:bottom-full md:left-[calc(50%+var(--shift,0px))] md:-translate-x-1/2 md:mb-2 md:w-max md:max-w-[calc(100vw-1rem)]`}
+      style={{ "--shift": `${shift}px` } as React.CSSProperties}
+      className={`pointer-events-none z-20 hidden md:group-hover/tip:block ${pinned ? "md:block" : ""} md:absolute md:bottom-full md:left-[calc(50%+var(--shift,0px))] md:-translate-x-1/2 md:mb-2 md:w-max md:max-w-[calc(100vw-1rem)]`}
     >
       <div className="bg-neutral-900 text-neutral-100 text-xs text-left rounded-lg px-3 py-2.5 shadow-xl">
         {children}

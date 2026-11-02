@@ -13,6 +13,7 @@ from pathlib import Path
 from ....paths import TEXT_ENCODING
 from ...load_foods import CATEGORY_FILES
 
+
 def insert(connection: sqlite3.Connection, data_dir: Path) -> None:
     """Inserts one food_sources row per sourced field, feed row, ingredient and pesticide."""
 
@@ -29,6 +30,7 @@ def insert(connection: sqlite3.Connection, data_dir: Path) -> None:
                     (item["id"], field, json.dumps(sources)),
                 )
 
+
 def _sourced_fields(item: dict):
     """Yields (field name, sourced array) for each sourced value in one food item."""
 
@@ -43,10 +45,17 @@ def _sourced_fields(item: dict):
         yield f"pesticide:{pesticide['name']}", pesticide["kg_ha"]
 
     for ingredient in item.get("ingredients") or []:
-        yield f"ingredient:{ingredient.get('food_slug') or ingredient.get('label')}", ingredient["fraction"]
+        yield (
+            f"ingredient:{ingredient.get('food_slug') or ingredient.get('label')}",
+            ingredient["fraction"],
+        )
+
 
 def _is_sourced_array(value: object) -> bool:
     return (
-        isinstance(value, list) and bool(value)
-        and all(isinstance(entry, dict) and "value" in entry and "source" in entry for entry in value)
+        isinstance(value, list)
+        and bool(value)
+        and all(
+            isinstance(entry, dict) and "value" in entry and "source" in entry for entry in value
+        )
     )
