@@ -30,7 +30,8 @@ const EXAMPLES: Profile[] = [
   { name: "African Elephant", neurons: 257e9, weightKg: 5000, lifespanYears: 65 },
 ];
 
-const HUMAN_PRISON_YEARS = 100;
+// US life expectancy at birth, 2024 final data (CDC National Center for Health Statistics).
+const HUMAN_LIFESPAN_YEARS = 79;
 
 const SECONDS_PER_YEAR = 365.25 * 24 * 60 * 60;
 const TIME_UNITS: { name: string; seconds: number }[] = [
@@ -80,19 +81,19 @@ export function IntelligenceExamples({
 
   const human = score(HUMAN);
 
-  // Sorted lowest to highest prison time (i.e. highest count first).
+  // Sorted lowest to highest lifespan time (i.e. highest count first).
   const examples = EXAMPLES.map((profile) => ({ name: profile.name, count: human / score(profile) })).sort(
     (first, second) => second.count - first.count,
   );
 
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-neutral-500">
-      <span className="text-neutral-400">kill prison time ({HUMAN_PRISON_YEARS} years per human base):</span>
+      <span className="text-neutral-400">kill equivalent in human lifetime ({HUMAN_LIFESPAN_YEARS} years per human):</span>
       {examples.map(({ name, count }) => (
         <span key={name}>
           {name}:{" "}
           <span className={`font-medium ${count < 1 ? "text-red-600" : "text-neutral-700"}`}>
-            {formatDuration(HUMAN_PRISON_YEARS / count)}
+            {formatDuration(HUMAN_LIFESPAN_YEARS / count)}
           </span>
         </span>
       ))}
