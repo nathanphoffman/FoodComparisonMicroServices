@@ -7,13 +7,13 @@ import re
 
 from ...paths import TEXT_ENCODING, WEB_CONFIG
 
-# Matches:  DB_VERSION: 'v77'
+# Matches:  DB_VERSION: 'v77' or "v77" (formatters may switch the quote style)
 # Captures: the numeric version (e.g. "77") so it can be incremented.
-DB_VERSION_READ_PATTERN = re.compile(r"DB_VERSION:\s*'v(\d+)'")
+DB_VERSION_READ_PATTERN = re.compile(r"""DB_VERSION:\s*["']v(\d+)["']""")
 
 # Matches the full DB_VERSION assignment so the version number can be replaced in-place.
 # Group 1 captures the prefix (DB_VERSION: 'v), group 2 captures the closing quote.
-DB_VERSION_REPLACE_PATTERN = re.compile(r"(DB_VERSION:\s*'v)\d+(')")
+DB_VERSION_REPLACE_PATTERN = re.compile(r"""(DB_VERSION:\s*["']v)\d+(["'])""")
 
 
 def bump_version() -> str:
