@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Starts the web app (with the Node inspector on) and the WASM watcher. Opens Chrome with the debugger once Next is ready.
+      "name": "Web + WASM (runs pnpm dev:debug)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm dev:debug",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Local:\\s+(https?://\\S+)",
+        "action": "startDebugging",
+        "name": "Browser (Brave)"
+      }
+    },
+    {
+      // Brave is Chromium, so VS Code can debug it like Chrome. Started by the config above once Next is ready.
+      "name": "Browser (Brave)",
+      "type": "chrome",
+      "request": "launch",
+      "runtimeExecutable": "/usr/bin/brave-browser",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/apps/web"
+    },
+    {
+      // Next.js server code: API routes, server components and the food pages.
+      "name": "Next.js server (attach)",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "restart": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      // The C# API, run under the debugger. Unlike `dotnet watch` it does not reload on save; stop and press F5 again.
+      "name": "C# API (launch)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-api",
+      "program": "${workspaceFolder}/apps/api/bin/Debug/net10.0/FoodApi.dll",
+      "cwd": "${workspaceFolder}/apps/api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5050"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Dev: debug web + server + API",
+      "configurations": ["Web + WASM (runs pnpm dev:debug)", "Next.js server (attach)", "C# API (launch)"],
+      "stopAll": true,
+      "presentation": { "order": 1 }
+    }
+  ]
+}
