@@ -6,6 +6,12 @@ import { SUPPLEMENT_KEYS, type SupplementKey } from "../../../nutrition/FoodTabl
 import type { DietBasis } from "../../../types/FoodTableTypes";
 import { PERCENT } from "@/lib/percent";
 
+const SMALL_PERCENT_DECIMALS = 3;
+const NORMAL_PERCENT_DECIMALS = 1;
+
+// The "YYYY-MM-DD" part of an ISO timestamp, used in exported file names.
+const ISO_DATE_LENGTH = 10;
+
 // Each ingredient has its own independent slider level; its percentage is its
 // share of the total level (same idea as the Compare By / Score Priorities sliders).
 // `fine` makes that ingredient's slider set its share directly, 0–1% in 0.005% steps.
@@ -59,7 +65,8 @@ export function toPercents(ingredients: Ingredient[]): number[] {
 }
 
 // Small shares need three decimals now that fine control moves them in 0.005% steps.
-export const formatPercent = (percent: number) => `${Number(percent.toFixed(percent < 1 ? 3 : 1))}%`;
+export const formatPercent = (percent: number) =>
+  `${Number(percent.toFixed(percent < 1 ? SMALL_PERCENT_DECIMALS : NORMAL_PERCENT_DECIMALS))}%`;
 
 // ── Saved state (localStorage, and the exported / imported file) ──────────────
 
@@ -164,7 +171,7 @@ export function downloadDiet(value: Saved, filePrefix: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${filePrefix}-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = `${filePrefix}-${new Date().toISOString().slice(0, ISO_DATE_LENGTH)}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }

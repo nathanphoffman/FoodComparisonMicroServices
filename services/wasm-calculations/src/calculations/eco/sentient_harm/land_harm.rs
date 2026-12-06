@@ -43,6 +43,9 @@ pub(super) struct PesticideRates {
     pub(super) terrestrial_paf: Option<f64>,
 }
 
+// One slot per pesticide victim type (insect, bee, worm, mammal, bird, reptile).
+const VICTIM_TYPE_COUNT: usize = 6;
+
 /// Intelligence-weighted deaths caused by using an area of land, per victim type.
 pub(super) struct LandHarm {
     pub(super) insect:  f64,
@@ -99,7 +102,7 @@ impl LandHarm {
     }
 
     /// Every victim type's score, in a fixed order, for summing into the total.
-    pub(super) fn parts(&self) -> [f64; 6] {
+    pub(super) fn parts(&self) -> [f64; VICTIM_TYPE_COUNT] {
         [self.insect, self.bee, self.worm, self.mammal, self.bird, self.reptile]
     }
 }

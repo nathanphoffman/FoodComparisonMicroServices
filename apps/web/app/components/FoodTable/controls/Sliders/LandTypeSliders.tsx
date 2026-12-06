@@ -7,6 +7,9 @@ import { HelpModal } from "../../../Modals/HelpModal";
 import { DEFAULT_LAND_TYPE_WEIGHTS } from "../../scoring/FoodTableDefaults";
 import type { LandTypes } from "../../types/FoodTableTypes";
 
+const MAX_LAND_WEIGHT = 10;
+const LAND_WEIGHT_STEP = 0.25;
+
 // Ordered from most to least harmful at the defaults.
 const KEYS: (keyof LandTypes)[] = [
   "tropical_forest",
@@ -68,8 +71,8 @@ export function LandTypeSliders({ onChange }: { onChange?: (weights: LandTypes) 
             </div>
             <Slider
               min={0}
-              max={10}
-              step={0.25}
+              max={MAX_LAND_WEIGHT}
+              step={LAND_WEIGHT_STEP}
               value={weights[key]}
               onChange={(weight) => handleChange(key, weight)}
             />

@@ -122,14 +122,18 @@ fn default_over_gathering_factor() -> f64 { DEFAULT_OVER_GATHERING_FACTOR }
 
 // Keep in sync with DEFAULT_LAND_TYPE_WEIGHTS in LandTypeSliders.tsx.
 // Chaudhary & Brooks (2018) biodiversity factors per biome, relative to temperate forest.
+const TROPICAL_FOREST_BIODIVERSITY_WEIGHT: f64 = 10.0;
+const DRY_BIODIVERSITY_WEIGHT: f64 = 0.85;
+const TEMPERATE_GRASSLAND_BIODIVERSITY_WEIGHT: f64 = 0.45;
+
 pub(super) fn default_land_type_weights() -> LandTypes {
     LandTypes {
-        tropical_forest:     10.0,
+        tropical_forest:     TROPICAL_FOREST_BIODIVERSITY_WEIGHT,
         wetland:             1.8,
         tropical_savanna:    1.2,
         temperate_forest:    1.0,
-        dry:                 0.85,
-        temperate_grassland: 0.45,
+        dry:                 DRY_BIODIVERSITY_WEIGHT,
+        temperate_grassland: TEMPERATE_GRASSLAND_BIODIVERSITY_WEIGHT,
     }
 }
 

@@ -2,6 +2,9 @@ import { formatIntelligenceValue } from "../../../nutrition/FoodTableCalculation
 import type { ScoredRow, SliderValues } from "../../../types/FoodTableTypes";
 import type { FigureKey } from "../FoodDetailFigures";
 
+/** How many significant digits a number shows before it gets noisy. */
+export const DISPLAY_SIGNIFICANT_DIGITS = 4;
+
 /** One line of a figure's working: label, the equation with this food's numbers, the result. */
 export type MathStep = { label: string; expression: string; result: string };
 
@@ -22,7 +25,7 @@ export const SQUARE_METERS_PER_HA = 10_000; // eco/constants.rs
 export function formatNumber(value: number): string {
   if (Math.abs(value) >= 1e6) return formatIntelligenceValue(value);
 
-  return value.toLocaleString(undefined, { maximumSignificantDigits: 4 });
+  return value.toLocaleString(undefined, { maximumSignificantDigits: DISPLAY_SIGNIFICANT_DIGITS });
 }
 
 /** A percentage as text, e.g. 75 → "75%". */

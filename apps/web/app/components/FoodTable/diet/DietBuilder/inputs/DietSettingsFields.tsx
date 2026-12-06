@@ -8,6 +8,7 @@ import { ACTIVITY_LEVELS } from "../../../nutrition/FoodTableTargets";
 import { positiveOrNull, type Saved } from "../logic/DietSaved";
 
 const MAX_AGE = 120;
+const CALORIE_TARGET_STEP = 50;
 const SEX_OPTIONS = [
   { value: "", label: "Not set" },
   { value: "male", label: "Male" },
@@ -31,7 +32,7 @@ export function DietSettingsFields({ saved, onChange }: Props) {
           value={saved.calorieTarget}
           widthClassName="w-24"
           min={0}
-          step={50}
+          step={CALORIE_TARGET_STEP}
           placeholder="2000"
           onChange={(text) => onChange({ calorieTarget: positiveOrNull(text) })}
         />

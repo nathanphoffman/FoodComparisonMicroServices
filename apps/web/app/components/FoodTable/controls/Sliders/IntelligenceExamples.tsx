@@ -44,8 +44,11 @@ const TIME_UNITS: { name: string; seconds: number }[] = [
   { name: "millisecond", seconds: 0.001 },
 ];
 
+// Below this a count keeps one decimal, so 2.5 years doesn't read as 3.
+const DECIMAL_COUNT_LIMIT = 10;
+
 function formatCount(count: number): string {
-  return count.toLocaleString("en-US", { maximumFractionDigits: count < 10 ? 1 : 0 });
+  return count.toLocaleString("en-US", { maximumFractionDigits: count < DECIMAL_COUNT_LIMIT ? 1 : 0 });
 }
 
 // Picks the largest unit that keeps the number at 1 or more.
@@ -55,7 +58,7 @@ function formatDuration(years: number): string {
 
   if (!unit) return "<1 millisecond";
   const amount = seconds / unit.seconds;
-  const rounded = Number(amount.toFixed(amount < 10 ? 1 : 0));
+  const rounded = Number(amount.toFixed(amount < DECIMAL_COUNT_LIMIT ? 1 : 0));
 
   return `${formatCount(amount)} ${unit.name}${rounded === 1 ? "" : "s"}`;
 }

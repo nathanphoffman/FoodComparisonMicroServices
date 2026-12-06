@@ -18,6 +18,7 @@ from .raw_plant_pesticide import RawPlantPesticide
 # slope, which puts that slope at ~3.22 (probit 10% = -1.2816 = slope x log10 0.4).
 BEE_ORAL_DOSE_UG_PER_KG_HA = 98 * 0.292
 BEE_PROBIT_SLOPE = -1.2816 / math.log10(0.4)
+NORMAL_CDF_MIDPOINT = 0.5  # a standard normal curve puts half its probability below zero
 
 # Application rate (kg active ingredient per ha) at which a pesticide's PAF is taken to
 # apply. Each PAF is a per-compound toxicity index with no dose attached; scaling it by
@@ -113,4 +114,4 @@ def _bee_mortality(kg_per_ha: float, bee_ld50: float) -> float:
     risk_quotient = BEE_ORAL_DOSE_UG_PER_KG_HA * kg_per_ha / bee_ld50
     probit = BEE_PROBIT_SLOPE * math.log10(risk_quotient)
 
-    return 0.5 * (1.0 + math.erf(probit / math.sqrt(2.0)))
+    return NORMAL_CDF_MIDPOINT * (1.0 + math.erf(probit / math.sqrt(2.0)))

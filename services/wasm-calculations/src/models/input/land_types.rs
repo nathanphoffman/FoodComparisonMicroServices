@@ -14,8 +14,10 @@ pub struct LandTypes {
     pub wetland:             f64,
 }
 
+const LAND_TYPE_COUNT: usize = 6;
+
 impl LandTypes {
-    fn values(&self) -> [f64; 6] {
+    fn values(&self) -> [f64; LAND_TYPE_COUNT] {
         [
             self.tropical_forest, self.tropical_savanna, self.temperate_grassland,
             self.temperate_forest, self.dry, self.wetland,

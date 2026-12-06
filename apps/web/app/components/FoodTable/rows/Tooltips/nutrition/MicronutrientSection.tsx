@@ -5,6 +5,8 @@ import { MICRONUTRIENT_KEYS, type NutritionDetail } from "../../../types/FoodTab
 import { dayScaleOf, needColor } from "./nutritionColors";
 import { PERCENT } from "@/lib/percent";
 
+const AMOUNT_SIGNIFICANT_DIGITS = 3;
+
 type Props = { detail: NutritionDetail; diet?: DietSettings | null; standard: NutrientStandard };
 
 /** Vitamins, minerals and omega-3 as a % of daily need per 100 calories, and for the whole diet with absorption and supplements. */
@@ -51,7 +53,7 @@ export function MicronutrientSection({ detail, diet, standard }: Props) {
 
             value={
               <>
-                {amount.toLocaleString(undefined, { maximumSignificantDigits: 3 })} {unit}
+                {amount.toLocaleString(undefined, { maximumSignificantDigits: AMOUNT_SIGNIFICANT_DIGITS })} {unit}
                 <span className="ml-2 inline-block w-12 text-right text-neutral-400">
                   {((amount / needs[key]) * PERCENT).toFixed(0)}%
                 </span>

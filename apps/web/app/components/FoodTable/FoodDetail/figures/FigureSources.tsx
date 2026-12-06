@@ -2,6 +2,7 @@ import type { FoodDetails, SourcedFigure } from "@/lib/types";
 import { MICRONUTRIENT_INFO } from "../../nutrition/FoodTableCalculations";
 import { MICRONUTRIENT_KEYS } from "../../types/FoodTableTypes";
 import { fieldLabel } from "./FoodDetailFields";
+import { DISPLAY_SIGNIFICANT_DIGITS } from "./math/MathShared";
 
 /** A figure's plain-English explanation, then each sourced input behind it. */
 export function FigureSources({
@@ -90,7 +91,7 @@ const NUTRIENTS: [key: string, label: string, unit: string, scale: number][] = [
 
 /** Numbers as-is (to 4 significant figures); nutrition objects as a per-100 g summary. */
 function formatSourcedValue(value: SourcedFigure["value"]): string {
-  if (typeof value === "number") return value.toLocaleString(undefined, { maximumSignificantDigits: 4 });
+  if (typeof value === "number") return value.toLocaleString(undefined, { maximumSignificantDigits: DISPLAY_SIGNIFICANT_DIGITS });
   const parts = NUTRIENTS.filter(([key]) => value[key] != null).map(([key, label, unit, scale]) => {
     const amount = (value[key] as number) * scale;
 

@@ -15,6 +15,7 @@ from .raw_plant import RawPlant
 
 SQUARE_METERS_PER_HA = 10000
 LAND_FRACTION_DECIMALS = 4
+SQUARE_ROOT_EXPONENT = 0.5  # geometric mean of two values is the square root of their product
 
 
 class IngredientEntry(CropShare):
@@ -126,6 +127,6 @@ class RawComposite:
         )
 
         if own_availability_gg and ingredient_gg:
-            return (own_availability_gg * ingredient_gg) ** 0.5
+            return (own_availability_gg * ingredient_gg) ** SQUARE_ROOT_EXPONENT
 
         return own_availability_gg or ingredient_gg

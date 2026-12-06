@@ -1,4 +1,5 @@
 import { SODIUM_KEY, SUPPLEMENT_INFO } from "../../../nutrition/FoodTableSupplements";
+import { DISPLAY_SIGNIFICANT_DIGITS } from "../../../FoodDetail/figures/math/MathShared";
 import type { Supplement } from "../logic/DietSaved";
 import { PERCENT } from "@/lib/percent";
 
@@ -30,7 +31,7 @@ export function SupplementRow({ supplement, dailyNeed, onChange, onRemove }: Pro
         min={0}
         step="any"
         inputMode="decimal"
-        value={shown ? Number(shown.toPrecision(4)) : ""}
+        value={shown ? Number(shown.toPrecision(DISPLAY_SIGNIFICANT_DIGITS)) : ""}
         onChange={(event) =>
           onChange({
             dose: supplement.percent

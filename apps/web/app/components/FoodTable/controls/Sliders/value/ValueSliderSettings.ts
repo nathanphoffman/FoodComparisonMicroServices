@@ -76,11 +76,12 @@ export const PHILOSOPHICAL_KILL: ValueSliderSettings = {
 };
 
 // Log scale: slider position 0–300 maps to 0.01×–10×.
+const LOG_BASE = 10;
 const MIN_LOG = -2;
 const POSITIONS_PER_DECADE = 100;
 const MAX_CAPTIVITY_POSITION = 300;
 const captivityScale: SliderScale = {
-  toValue: (position) => Number((10 ** (position / POSITIONS_PER_DECADE + MIN_LOG)).toPrecision(2)),
+  toValue: (position) => Number((LOG_BASE ** (position / POSITIONS_PER_DECADE + MIN_LOG)).toPrecision(2)),
   toPosition: (value) => (Math.log10(value) - MIN_LOG) * POSITIONS_PER_DECADE,
 };
 
