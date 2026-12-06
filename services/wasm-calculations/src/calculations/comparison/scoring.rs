@@ -18,7 +18,7 @@ pub struct DimensionCaps {
 }
 
 impl DimensionCaps {
-    pub fn from_rows(rows: &[ScoredRow], reference: &ScoredRow) -> Self {
+    pub fn from_batch(rows: &[ScoredRow], reference: &ScoredRow) -> Self {
         Self {
             emissions:     highest_ratio_in_batch(rows, reference.emissions,     |row| row.emissions),
             land_use:      highest_ratio_in_batch(rows, reference.land_use,      |row| row.land_use),

@@ -16,15 +16,15 @@ use models::ScoreInput;
 ///
 /// Returns a JSON array of ScoredRow objects, each containing aggregate scores
 /// and tooltip breakdown details.
-#[wasm_bindgen]
-pub fn score(input_js: JsValue) -> Result<JsValue, JsValue> {
+#[wasm_bindgen(js_name = score)]
+pub fn score_foods(input_js: JsValue) -> Result<JsValue, JsValue> {
     let input: ScoreInput = serde_wasm_bindgen::from_value(input_js)
         .map_err(|error| JsValue::from_str(&format!("input parse error: {error}")))?;
 
     let perf = web_sys::window().and_then(|window| window.performance());
     let started_at = perf.as_ref().map(|performance| performance.now());
 
-    let scored = calculations::apply(input.foods, &input.query);
+    let scored = calculations::score_all_foods(input.foods, &input.query);
 
     if let (Some(performance), Some(start)) = (perf, started_at) {
         let elapsed_ms = performance.now() - start;

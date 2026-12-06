@@ -80,7 +80,7 @@ pub(in crate::calculations) fn compute_row(food: &FoodRow, query: &SliderQuery, 
         direct_kill: per_unit(harm.direct_kill),
         captive_sentience: per_unit(harm.captive),
         sentient_harm: per_unit(combined_sentient_harm(&harm, query.kill_multiplier)),
-        final_score: None, // filled in by apply()
+        final_score: None, // filled in by score_all_foods()
         availability: divisor.map(|divisor_value| compute_availability(food, divisor_value, land_use_raw)),
 
         emissions_breakdown,
@@ -90,7 +90,7 @@ pub(in crate::calculations) fn compute_row(food: &FoodRow, query: &SliderQuery, 
         kill_detail: eco::compute_kill_detail(food, query),
         wild_fish_deaths_per_kg: eco::wild_fish_deaths_per_kg(food),
         wild_fish_kill: eco::wild_fish_kill(food, query),
-        improvement_detail: None, // filled in by apply()
+        improvement_detail: None, // filled in by score_all_foods()
     }
 }
 

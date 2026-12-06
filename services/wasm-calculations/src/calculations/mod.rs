@@ -12,7 +12,7 @@ use comparison::{blend_diet, Blend, Comparison};
 use per_food::{compute_row, NormFactors};
 
 /// Scores every food, plus the diets (the one being planned, and the benchmark) as the last rows.
-pub fn apply(foods: Vec<FoodRow>, query: &SliderQuery) -> Vec<ScoredRow> {
+pub fn score_all_foods(foods: Vec<FoodRow>, query: &SliderQuery) -> Vec<ScoredRow> {
     // 1. Per-food values (emissions, land use, water, harm, …) in Compare By units.
     let norms = NormFactors::from_foods(&foods);
     let mut rows: Vec<ScoredRow> = foods
@@ -27,7 +27,7 @@ pub fn apply(foods: Vec<FoodRow>, query: &SliderQuery) -> Vec<ScoredRow> {
 
     // 3. Final scores, relative to the reference food. Left as None when the
     //    reference isn't in the batch.
-    if let Some(comparison) = Comparison::new(&rows, &foods, query) {
+    if let Some(comparison) = Comparison::from_batch(&rows, &foods, query) {
         for row in &mut rows {
             if let Some((score, detail)) = comparison.food_score(row) {
                 row.final_score = Some(score);

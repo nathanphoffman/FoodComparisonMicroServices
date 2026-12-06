@@ -15,10 +15,10 @@ pub(in crate::calculations) struct Comparison<'a> {
 }
 
 impl<'a> Comparison<'a> {
-    pub(in crate::calculations) fn new(rows: &[ScoredRow], foods: &'a [FoodRow], query: &'a SliderQuery) -> Option<Self> {
+    pub(in crate::calculations) fn from_batch(rows: &[ScoredRow], foods: &'a [FoodRow], query: &'a SliderQuery) -> Option<Self> {
         let reference_slug = query.reference_slug.as_deref()?;
         let reference = rows.iter().find(|row| row.slug == reference_slug)?.clone();
-        let caps = DimensionCaps::from_rows(rows, &reference);
+        let caps = DimensionCaps::from_batch(rows, &reference);
 
         let mut wild_penalties = HashMap::new();
 
