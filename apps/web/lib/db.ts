@@ -38,5 +38,6 @@ export function rowsToObjects(result: ReturnType<SqlDatabase["exec"]>): Record<s
   if (!result.length) return [];
   const { columns, values } = result[0];
 
+  // Turns each row array into an object keyed by column name.
   return values.map((row) => Object.fromEntries(columns.map((col, position) => [col, row[position]])));
 }

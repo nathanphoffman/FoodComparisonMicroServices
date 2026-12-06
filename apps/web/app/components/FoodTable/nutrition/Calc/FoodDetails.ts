@@ -55,6 +55,7 @@ export function blendDietNutrition(diet: DietInput, foods: RawFood[]): Nutrition
 
   if (totalMass <= 0) return null;
 
+  // Mass-weighted value across ingredients, or null when none of them has it.
   const blend = (value: (food: RawFood) => number | null | undefined): number | null => {
     if (parts.every((part) => value(part.food) == null)) return null;
 

@@ -116,6 +116,7 @@ export function finalScoreMath(food: RawFood, row: ScoredRow, context: MathConte
   });
 
   const meanName =
+    // An exponent of about 0 or exactly 1 has a familiar name; anything else is described by its number.
     Math.abs(detail.exponent) < 1e-9
       ? "weighted geometric mean"
       : detail.exponent === 1

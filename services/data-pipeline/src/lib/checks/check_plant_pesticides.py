@@ -24,6 +24,7 @@ WHERE  is_feed = 0 AND type = 'plant' AND region = ?
 
 def check_plant_pesticides(connection: sqlite3.Connection, regions: list[Region]) -> list[str]:
     """Returns (and prints) one warning per plant/region with cropland but no pesticide data."""
+    # One warning for each plant in each region that matches the conditions below.
     warnings = [
         f"[{region}] {slug}: has cropland but no pesticide data — scored as zero pesticide deaths. "
         "Add pesticides, or set pesticide_kg_ha to 0 if it is truly unsprayed."

@@ -2,7 +2,9 @@ import { sumOf } from "@/lib/sumOf";
 import { DEFAULT_DAYS_BETWEEN } from "../../../nutrition/FoodTableAbsorption";
 import type { Sex } from "../../../nutrition/FoodTableRda";
 import { ACTIVITY_LEVELS, DEFAULT_ACTIVITY } from "../../../nutrition/FoodTableTargets";
-import { type DietBasis, MICRONUTRIENT_KEYS, type MicronutrientKey } from "../../../types/FoodTableTypes";
+import { SUPPLEMENT_KEYS, type SupplementKey } from "../../../nutrition/FoodTableSupplements";
+import type { DietBasis } from "../../../types/FoodTableTypes";
+import { PERCENT } from "@/lib/percent";
 
 // Each ingredient has its own independent slider level; its percentage is its
 // share of the total level (same idea as the Compare By / Score Priorities sliders).
@@ -11,7 +13,7 @@ export type Ingredient = { slug: string; name: string; level: number; fine?: boo
 
 // A supplement: `dose` per pill in the nutrient's own unit, taken `perWeek` times a week.
 // `percent` only changes how the dose is entered and shown (as % of your daily need); `dose` is always in the nutrient's unit.
-export type Supplement = { key: MicronutrientKey; dose: number; perWeek: number; percent?: boolean };
+export type Supplement = { key: SupplementKey; dose: number; perWeek: number; percent?: boolean };
 
 // calorieTarget is the user's total calories per day, sex and age pick their daily vitamin and mineral needs
 // (all null until entered).
@@ -53,7 +55,7 @@ export function positiveOrNull(value: string): number | null {
 export function toPercents(ingredients: Ingredient[]): number[] {
   const total = sumOf(ingredients.map((ingredient) => ingredient.level));
 
-  return ingredients.map((ingredient) => (total > 0 ? (ingredient.level / total) * 100 : 0));
+  return ingredients.map((ingredient) => (total > 0 ? (ingredient.level / total) * PERCENT : 0));
 }
 
 // Small shares need three decimals now that fine control moves them in 0.005% steps.
@@ -81,6 +83,7 @@ export function sanitize(parsed: Saved | null, foods: { slug: string }[]): Saved
   return {
     basis: parsed.basis === "mass" ? "mass" : "calories",
     calorieTarget:
+      // Saved data may be stale or hand-edited, so anything that is not a positive number becomes null.
       Number.isFinite(parsed.calorieTarget) && (parsed.calorieTarget ?? 0) > 0 ? parsed.calorieTarget : null,
     sex: parsed.sex === "male" || parsed.sex === "female" ? parsed.sex : null,
     age: Number.isFinite(parsed.age) && (parsed.age ?? 0) > 0 ? parsed.age : null,
@@ -99,7 +102,7 @@ export function sanitize(parsed: Saved | null, foods: { slug: string }[]): Saved
       ? parsed.supplements
           .filter(
             (supplement) =>
-              MICRONUTRIENT_KEYS.includes(supplement?.key) && supplement.dose > 0 && supplement.perWeek > 0,
+              SUPPLEMENT_KEYS.includes(supplement?.key) && supplement.dose > 0 && supplement.perWeek > 0,
           )
           .map((supplement) => ({ ...supplement, percent: !!supplement.percent }))
       : [],

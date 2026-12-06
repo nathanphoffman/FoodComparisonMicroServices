@@ -1,6 +1,7 @@
 import { Tooltip, TooltipRow, TooltipSection } from "../../../Table/Tooltip";
 import type { WaterDetail } from "../../types/FoodTableTypes";
 import { formatPerUnit, TooltipFootnote } from "./TooltipParts";
+import { PERCENT } from "@/lib/percent";
 
 export function WaterTooltip({
   detail,
@@ -19,8 +20,8 @@ export function WaterTooltip({
   greyWaterWeight: number;
   children: React.ReactNode;
 }) {
-  const weightedGreen = detail.green != null ? (greenWaterWeight / 100) * detail.green : null;
-  const weightedGrey = detail.grey != null ? (greyWaterWeight / 100) * detail.grey : null;
+  const weightedGreen = detail.green != null ? (greenWaterWeight / PERCENT) * detail.green : null;
+  const weightedGrey = detail.grey != null ? (greyWaterWeight / PERCENT) * detail.grey : null;
 
   return (
     <Tooltip

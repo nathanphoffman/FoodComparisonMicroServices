@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { sumOf } from "@/lib/sumOf";
 import { DEBOUNCE_MS, useDebouncedCallback } from "../../../../../hooks/useDebouncedCallback";
+import { PERCENT } from "@/lib/percent";
 
 export const MAX_LEVEL = 10;
 export const DEFAULT_LEVEL = MAX_LEVEL / 2;
@@ -21,7 +22,7 @@ export function toShares<LevelKey extends string>(levels: Levels<LevelKey>): Lev
   const keys = Object.keys(levels) as LevelKey[];
   const total = sumOf(keys.map((key) => levels[key]));
 
-  return Object.fromEntries(keys.map((key) => [key, total > 0 ? (levels[key] / total) * 100 : 0])) as Levels<LevelKey>;
+  return Object.fromEntries(keys.map((key) => [key, total > 0 ? (levels[key] / total) * PERCENT : 0])) as Levels<LevelKey>;
 }
 
 /**

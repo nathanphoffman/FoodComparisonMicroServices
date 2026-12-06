@@ -12,6 +12,7 @@ export function rankByImprovement(rows: RawFood[], scored: Map<string, ScoredRow
   });
 
   const ranks = new Map(
+    // Rank is 1 + the number of higher scores, so ties share a rank.
     scores.map(({ slug, score }) => [slug, 1 + scores.filter((other) => other.score > score).length]),
   );
 

@@ -3,15 +3,13 @@
 import { memo, useState } from "react";
 import { DietSection } from "../diet/DietSection";
 import type { DietSettings } from "../nutrition/FoodTableRda";
-import { DEFAULT_SLIDER_VALUES } from "../scoring/FoodTableDefaults";
 import type { ColConfig, DietInput, SliderValues } from "../types/FoodTableTypes";
 import { FoodTableSliders } from "./FoodTableSliders";
-import type { Preset } from "./presets/FoodTablePresetData";
-import { DEFAULT_PRESET_KEY, PRESETS } from "./presets/FoodTablePresetData";
 import { FoodTablePresets } from "./presets/FoodTablePresets";
 import { ScoringErrorBanner } from "./ScoringErrorBanner";
 import { type DataSettings, FoodTableToolbar } from "./toolbar/FoodTableToolbar";
 import { useColumnVisibility } from "./toolbar/useColumnVisibility";
+import { usePresetSliders } from "./presets/usePresetSliders";
 
 type Props = {
   foods: { slug: string; name: string; calories?: number }[];
@@ -38,44 +36,10 @@ export const FoodTableInputs = memo(function FoodTableInputs({
   diet,
   scoringError,
 }: Props) {
-  const [sliderValues, setSliderValues] = useState<SliderValues>(DEFAULT_SLIDER_VALUES);
+  const { sliderValues, activePreset, applyPreset, setSlider, presetLevels, sliderResetKey } =
+    usePresetSliders(onSliderValuesChange);
   const { visibleColumns, toggleColumn } = useColumnVisibility(onActiveColsChange);
   const [showControls, setShowControls] = useState(false);
-
-  // Presets reset the sliders by remounting them (sliderResetKey) with the
-  // preset's values. Any manual change afterwards clears the highlight.
-  const [activePreset, setActivePreset] = useState<string | null>(DEFAULT_PRESET_KEY);
-  const [sliderResetKey, setSliderResetKey] = useState(0);
-  const [scorePriorityLevels, setScorePriorityLevels] = useState(
-    () => PRESETS.find((preset) => preset.key === DEFAULT_PRESET_KEY)!.scorePriorityLevels,
-  );
-
-  const [foodWeightLevels, setFoodWeightLevels] = useState(
-    () => PRESETS.find((preset) => preset.key === DEFAULT_PRESET_KEY)!.foodWeightLevels,
-  );
-
-  function commit(next: SliderValues) {
-    setSliderValues(next);
-    onSliderValuesChange(next);
-  }
-
-  function commitByHand(next: SliderValues) {
-    setActivePreset(null);
-    commit(next);
-  }
-
-  function applyPreset(preset: Preset) {
-    commit({ ...DEFAULT_SLIDER_VALUES, ...preset.changes });
-    setScorePriorityLevels(preset.scorePriorityLevels);
-    setFoodWeightLevels(preset.foodWeightLevels);
-    setSliderResetKey((key) => key + 1);
-    setActivePreset(preset.key);
-  }
-
-  // Sets one slider value by hand, which also clears the preset highlight.
-  function setSlider<SliderKey extends keyof SliderValues>(key: SliderKey, value: SliderValues[SliderKey]) {
-    commitByHand({ ...sliderValues, [key]: value });
-  }
 
   return (
     <>
@@ -90,7 +54,7 @@ export const FoodTableInputs = memo(function FoodTableInputs({
         <FoodTableSliders
           onChange={setSlider}
           values={sliderValues}
-          presetLevels={{ foodWeights: foodWeightLevels, scorePriorities: scorePriorityLevels }}
+          presetLevels={presetLevels}
           resetKey={sliderResetKey}
         />
         <DietSection

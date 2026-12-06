@@ -61,6 +61,7 @@ export function aminoAcidProfile(detail: Pick<NutritionDetail, "protein" | "amin
 
   const perProtein = (key: AminoAcidKey): number | null =>
     aminoAcids[key] == null ? null : (aminoAcids[key]! * 1000) / protein;
+  // A requirement is dropped when any of its amino acids is unknown; otherwise its parts are summed.
   const requirements = AMINO_ACID_REQUIREMENTS.flatMap(({ label, keys, mgPerGramProtein: needed }) => {
     const parts = keys.map(perProtein);
 

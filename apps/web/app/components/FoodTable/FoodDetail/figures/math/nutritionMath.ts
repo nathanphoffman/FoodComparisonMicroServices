@@ -33,89 +33,111 @@ function pointsStep(inputs: PointsInputs): MathStep {
   };
 }
 
-/** Working for the Nutrition Score: the points per 100 g, then per 100 kcal. */
-export function nutritionScoreMath(food: RawFood, row: ScoredRow, context: MathContext): MathStep[] {
-  const { sliders } = context;
+const per100 = (perGram: number | null) => (perGram ?? 0) * 100;
 
-  if (row.nutritionScore == null || food.calories <= 0) return [];
-
-  // Per 100 g so the numbers read like a label; same score as nutrition.rs's per-gram maths.
-  const per100 = (perGram: number | null) => (perGram ?? 0) * 100;
-  const protein = per100(food.protein);
-  const fiber = per100(food.fiber);
-  const satFat = per100(food.sat_fat);
-  const sugar = per100(food.sugar);
-  const sodiumMg = per100(food.sodium);
-  const weights = sliders.nutritionWeights;
-  const freeSugar = Math.max(0, sugar - weights.sugarAllowance * fiber);
-
-  // Share of each vitamin/mineral's daily value in 100 g; missing ones add nothing.
-  const dailyValueShares = MICRONUTRIENT_KEYS.filter((key) => food.micronutrients?.[key] != null).map(
+/** Share of each vitamin/mineral's daily value in 100 g; missing ones add nothing. */
+function dailyValueSharesOf(food: RawFood) {
+  return MICRONUTRIENT_KEYS.filter((key) => food.micronutrients?.[key] != null).map(
     (key) => [key, per100(food.micronutrients![key]!) / MICRONUTRIENT_INFO[key].dailyValue] as const,
   );
+}
 
-  const dailyValues = sumOf(dailyValueShares.map(([key, share]) => MICRONUTRIENT_INFO[key].credit * share));
+type DailyValueShares = ReturnType<typeof dailyValueSharesOf>;
 
-  // Protein earns points in proportion to how well its amino acids match the body's needs (nutrition.rs).
-  const aminoScore = aminoAcidProfile({ protein: food.protein, aminoAcids: food.amino_acids })?.score ?? 1;
-  const proteinQuality = 1 - Math.min(1, Math.max(0, weights.proteinQuality)) * (1 - aminoScore);
-  const points =
+/** The weighted sum of the helps minus the harms. */
+function weightedPoints(inputs: Omit<PointsInputs, "points">): number {
+  const { weights, protein, fiber, satFat, freeSugar, sodiumMg, dailyValues, proteinQuality } = inputs;
+
+  return (
     weights.protein * protein * proteinQuality +
     weights.fiber * fiber -
     weights.satFat * satFat -
     weights.freeSugar * freeSugar -
     (weights.sodium * sodiumMg) / 100 +
-    weights.micronutrients * dailyValues;
-  const caloriesPer100g = per100(food.calories);
+    weights.micronutrients * dailyValues
+  );
+}
+
+/** Gathers every number the working shows, per 100 g so it reads like a label (same score as nutrition.rs's per-gram maths). */
+function pointsInputs(food: RawFood, weights: PointsInputs["weights"], shares: DailyValueShares): PointsInputs {
+  const fiber = per100(food.fiber);
+  const freeSugar = Math.max(0, per100(food.sugar) - weights.sugarAllowance * fiber);
+
+  // Protein earns points in proportion to how well its amino acids match the body's needs (nutrition.rs).
+  const aminoScore = aminoAcidProfile({ protein: food.protein, aminoAcids: food.amino_acids })?.score ?? 1;
   const inputs = {
     weights,
-    protein,
     fiber,
-    satFat,
     freeSugar,
-    sodiumMg,
-    dailyValues,
-    proteinQuality,
     aminoScore,
-    points,
+    protein: per100(food.protein),
+    satFat: per100(food.sat_fat),
+    sodiumMg: per100(food.sodium),
+    dailyValues: sumOf(shares.map(([key, share]) => MICRONUTRIENT_INFO[key].credit * share)),
+    proteinQuality: 1 - Math.min(1, Math.max(0, weights.proteinQuality)) * (1 - aminoScore),
   };
+
+  return { ...inputs, points: weightedPoints(inputs) };
+}
+
+function freeSugarStep(food: RawFood, { weights, fiber, freeSugar }: PointsInputs): MathStep {
+  return {
+    label: "Free sugar (g / 100 g)",
+    expression: `max(0, sugar − ${weights.sugarAllowance} × fibre) = max(0, ${formatNumber(per100(food.sugar))} − ${weights.sugarAllowance} × ${formatNumber(fiber)})`,
+    result: formatNumber(freeSugar),
+  };
+}
+
+/** Lists each daily value counted; empty when the food has no vitamin or mineral data. */
+function dailyValueSteps(shares: DailyValueShares, dailyValues: number): MathStep[] {
+  if (shares.length === 0) return [];
+  const terms = shares.map(([key, share]) => {
+    const { label, credit } = MICRONUTRIENT_INFO[key];
+
+    return `${label} ${formatShare(share * 100)}${credit === 2 ? " × 2" : ""}`;
+  });
 
   return [
     {
-      label: "Free sugar (g / 100 g)",
-      expression: `max(0, sugar − ${weights.sugarAllowance} × fibre) = max(0, ${formatNumber(sugar)} − ${weights.sugarAllowance} × ${formatNumber(fiber)})`,
-      result: formatNumber(freeSugar),
+      label: "Vitamins, minerals & omega-3 (daily values in 100 g)",
+      expression: terms.join(" + "),
+      result: formatNumber(dailyValues),
     },
-    ...(dailyValueShares.length > 0
-      ? [
-          {
-            label: "Vitamins, minerals & omega-3 (daily values in 100 g)",
-            expression: dailyValueShares
-              .map(
-                ([key, share]) =>
-                  `${MICRONUTRIENT_INFO[key].label} ${formatShare(share * 100)}${MICRONUTRIENT_INFO[key].credit === 2 ? " × 2" : ""}`,
-              )
-              .join(" + "),
-            result: formatNumber(dailyValues),
-          },
-        ]
+  ];
+}
 
-      : []),
-    ...(aminoScore < 1
-      ? [
-          {
-            label: "Protein quality (share of protein points kept)",
-            expression: `1 − ${weights.proteinQuality} × (1 − amino acid score) = 1 − ${weights.proteinQuality} × (1 − ${formatNumber(aminoScore)})`,
-            result: formatNumber(proteinQuality),
-          },
-        ]
+/** Shown only when the amino acids cost the food some protein points. */
+function proteinQualitySteps({ weights, aminoScore, proteinQuality }: PointsInputs): MathStep[] {
+  if (aminoScore >= 1) return [];
 
-      : []),
-    pointsStep(inputs),
+  return [
     {
-      label: "Per 100 kcal",
-      expression: `points × 100 ÷ kcal per 100 g = ${formatNumber(points)} × 100 ÷ ${formatNumber(caloriesPer100g)}`,
-      result: formatNumber(row.nutritionScore),
+      label: "Protein quality (share of protein points kept)",
+      expression: `1 − ${weights.proteinQuality} × (1 − amino acid score) = 1 − ${weights.proteinQuality} × (1 − ${formatNumber(aminoScore)})`,
+      result: formatNumber(proteinQuality),
     },
+  ];
+}
+
+function perCaloriesStep(food: RawFood, points: number, score: number): MathStep {
+  return {
+    label: "Per 100 kcal",
+    expression: `points × 100 ÷ kcal per 100 g = ${formatNumber(points)} × 100 ÷ ${formatNumber(per100(food.calories))}`,
+    result: formatNumber(score),
+  };
+}
+
+/** Working for the Nutrition Score: the points per 100 g, then per 100 kcal. */
+export function nutritionScoreMath(food: RawFood, row: ScoredRow, context: MathContext): MathStep[] {
+  if (row.nutritionScore == null || food.calories <= 0) return [];
+  const shares = dailyValueSharesOf(food);
+  const inputs = pointsInputs(food, context.sliders.nutritionWeights, shares);
+
+  return [
+    freeSugarStep(food, inputs),
+    ...dailyValueSteps(shares, inputs.dailyValues),
+    ...proteinQualitySteps(inputs),
+    pointsStep(inputs),
+    perCaloriesStep(food, inputs.points, row.nutritionScore),
   ];
 }

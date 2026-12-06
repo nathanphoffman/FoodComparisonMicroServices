@@ -14,11 +14,15 @@ function NutritionScore({ score }: { score: number }) {
 
 export function NutritionScoreCell({
   score,
+  netScore,
   detail,
   diet,
   standard,
 }: {
   score: number | null;
+
+  /** The diet's score once its supplements and added salt are counted; shown in brackets. */
+  netScore?: number | null;
   detail: NutritionDetail;
   diet?: DietSettings | null;
   standard?: NutrientStandard;
@@ -28,6 +32,7 @@ export function NutritionScoreCell({
       {(value) => (
         <NutritionTooltip detail={detail} diet={diet} standard={standard}>
           <NutritionScore score={value} />
+          {netScore != null && <span className="ml-1 text-xs text-neutral-500" title="With your supplements and added salt">({netScore.toFixed(1)})</span>}
         </NutritionTooltip>
       )}
 

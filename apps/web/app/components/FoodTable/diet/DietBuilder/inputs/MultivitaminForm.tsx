@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { MicronutrientKey } from "../../../types/FoodTableTypes";
 import { DEFAULT_PILLS_PER_WEEK, type Supplement } from "../logic/DietSaved";
 import { positiveOrZero } from "./SupplementRow";
+import { PERCENT } from "@/lib/percent";
 
 // What the multivitamin button adds: the vitamins only, not minerals or omega-3.
 const VITAMIN_KEYS: MicronutrientKey[] = [
@@ -60,7 +61,7 @@ export function MultivitaminForm({
       <span>per week</span>
       <button
         onClick={() =>
-          onAdd(VITAMIN_KEYS.map((key) => ({ key, dose: (dailyNeeds[key] * percent) / 100, perWeek, percent: true })))
+          onAdd(VITAMIN_KEYS.map((key) => ({ key, dose: (dailyNeeds[key] * percent) / PERCENT, perWeek, percent: true })))
         }
 
         disabled={!canAdd}

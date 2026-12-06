@@ -25,6 +25,7 @@ type Props = {
 
 export function FoodTableSliders({ onChange, values, presetLevels, resetKey }: Props) {
   const set =
+    // Curried so each slider gets its own typed change handler: set(key)(value).
     <SliderKey extends keyof SliderValues>(key: SliderKey) =>
     (value: SliderValues[SliderKey]) =>
       onChange(key, value);

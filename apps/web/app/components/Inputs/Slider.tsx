@@ -1,3 +1,4 @@
+import { PERCENT } from "@/lib/percent";
 export function Slider({
   min = 0,
   max = 100,
@@ -11,7 +12,7 @@ export function Slider({
   value: number;
   onChange: (value: number) => void;
 }) {
-  const pct = ((value - min) / (max - min)) * 100;
+  const pct = ((value - min) / (max - min)) * PERCENT;
 
   const setSlider = (event: React.ChangeEvent<HTMLInputElement>) => {
     onChange(Number(event.target.value));

@@ -73,6 +73,7 @@ impl Micronutrients {
     /// (1.0 = one full daily value; 2.0 for the DOUBLE_CREDIT nutrients).
     /// Missing nutrients add nothing.
     pub fn daily_value_fraction(&self) -> f64 {
+        // Pairs each amount with its daily value and credit by position, then sums credit * amount / daily.
         self.values().iter().zip(DAILY_VALUES.values()).zip(DOUBLE_CREDIT.values())
             .map(|((amount, daily), credit)| {
                 credit.unwrap_or(1.0) * amount.unwrap_or(0.0) / daily.unwrap_or(f64::INFINITY)

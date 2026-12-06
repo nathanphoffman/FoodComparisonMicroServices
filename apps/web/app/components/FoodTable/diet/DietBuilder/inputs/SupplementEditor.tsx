@@ -1,8 +1,13 @@
 import { Slider } from "../../../../Inputs/Slider";
 import { SliderRow } from "../../../../Inputs/SliderRow";
-import { MICRONUTRIENT_INFO } from "../../../nutrition/FoodTableCalculations";
 import { dailyNeeds, type NutrientStandard } from "../../../nutrition/FoodTableRda";
-import { MICRONUTRIENT_KEYS, type MicronutrientKey } from "../../../types/FoodTableTypes";
+import {
+  SODIUM_KEY,
+  SUPPLEMENT_INFO,
+  SUPPLEMENT_KEYS,
+  type SupplementKey,
+} from "../../../nutrition/FoodTableSupplements";
+import { sodiumLimitMg } from "../../../nutrition/FoodTableTargets";
 import { DEFAULT_PILLS_PER_WEEK, type Saved, type Supplement } from "../logic/DietSaved";
 import { MultivitaminForm } from "./MultivitaminForm";
 import { SupplementRow } from "./SupplementRow";
@@ -21,14 +26,14 @@ type Props = {
 
 /** Adds, edits and removes the vitamins and minerals taken as pills, and sets how much of each pill is absorbed. */
 export function SupplementEditor({ saved, standard, onChange }: Props) {
-  const needs = dailyNeeds(standard, saved.sex, saved.age, saved.weightLb);
+  const needs = { ...dailyNeeds(standard, saved.sex, saved.age, saved.weightLb), [SODIUM_KEY]: sodiumLimitMg(standard, saved.sex) };
 
   const setSupplements = (supplements: Supplement[]) => onChange({ supplements });
 
-  function addOne(key: MicronutrientKey) {
+  function addOne(key: SupplementKey) {
     setSupplements([
       ...saved.supplements,
-      { key, dose: MICRONUTRIENT_INFO[key].dailyValue, perWeek: DEFAULT_PILLS_PER_WEEK },
+      { key, dose: SUPPLEMENT_INFO[key].dailyValue, perWeek: DEFAULT_PILLS_PER_WEEK },
     ]);
   }
 
@@ -39,16 +44,16 @@ export function SupplementEditor({ saved, standard, onChange }: Props) {
         <select
           value=""
           onChange={(event) => {
-            if (event.target.value) addOne(event.target.value as MicronutrientKey);
+            if (event.target.value) addOne(event.target.value as SupplementKey);
           }}
 
           aria-label="Add a vitamin or mineral"
           className="border border-neutral-200 rounded px-2 py-1 text-sm text-neutral-700 bg-white"
         >
           <option value="">Add a vitamin…</option>
-          {MICRONUTRIENT_KEYS.map((key) => (
+          {SUPPLEMENT_KEYS.map((key) => (
             <option key={key} value={key}>
-              {MICRONUTRIENT_INFO[key].label}
+              {SUPPLEMENT_INFO[key].label}
             </option>
           ))}
 

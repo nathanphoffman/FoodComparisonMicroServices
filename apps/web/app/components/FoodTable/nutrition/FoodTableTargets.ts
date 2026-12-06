@@ -69,10 +69,16 @@ function pick(value: number | Pair, sex: Sex | null): number {
 
 function average(standard: NutrientStandard, table: PerStandard<number | Pair>, sex: Sex | null): number | null {
   const values = (standard === "average" ? AVERAGED : [standard]).flatMap((standardName) =>
+    // "average" expands to several standards; ones with no value for this table are skipped.
     table[standardName] === undefined ? [] : [pick(table[standardName]!, sex)],
   );
 
   return averageOf(values);
+}
+
+/** The daily sodium limit in mg, averaged over the standard's values for this sex. */
+export function sodiumLimitMg(standard: NutrientStandard, sex: Sex | null): number {
+  return average(standard, SODIUM_MG, sex)!;
 }
 
 /** Whole-day reference amounts under a standard. Energy shares need the day's calories. */

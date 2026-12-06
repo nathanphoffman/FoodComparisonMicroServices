@@ -1,6 +1,7 @@
 import { averageOf } from "@/lib/sumOf";
 import type { Metric } from "./DietImpactMetrics";
 import { DISTANCE_TIERS, overallTier, TIERS } from "./DietImpactTiers";
+import { PERCENT } from "@/lib/percent";
 
 // A share worse than this many percent is shown as this many; the exact figure stops being useful.
 const MAX_SHOWN_PERCENT = 999;
@@ -19,7 +20,7 @@ export function betterBy(value: number, reference: number | null, lowerIsBetter:
 
 /** "40% better" or "12% worse" for a share from betterBy. */
 export function describeBetterBy(share: number): string {
-  return `${Math.min(Math.round(Math.abs(share) * 100), MAX_SHOWN_PERCENT)}% ${share >= 0 ? "better" : "worse"}`;
+  return `${Math.min(Math.round(Math.abs(share) * PERCENT), MAX_SHOWN_PERCENT)}% ${share >= 0 ? "better" : "worse"}`;
 }
 
 export type Verdict = {
@@ -42,7 +43,7 @@ export type Verdict = {
 /** Judges one measure of the diet against the other foods' values and against the benchmark diet's value. */
 export function judgeMetric(metric: Metric, value: number, others: number[], benchmarkValue: number | null): Verdict {
   const beaten = others.filter((other) => (metric.lowerIsBetter ? other > value : other < value)).length;
-  const percent = others.length > 0 ? (beaten / others.length) * 100 : null;
+  const percent = others.length > 0 ? (beaten / others.length) * PERCENT : null;
   const percentileTier = percent === null ? null : TIERS.find((tier) => percent >= tier.min)!;
 
   const mean = averageOf(others);

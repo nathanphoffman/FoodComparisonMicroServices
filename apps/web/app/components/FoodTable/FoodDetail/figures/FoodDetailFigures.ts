@@ -61,6 +61,7 @@ export const FIGURES: Figure[] = [
             "ingredient:",
           ],
     explanation: (food) =>
+      // Animal, composite and plant foods are each worked out differently.
       food.type === "animal"
         ? "The animal's own methane, nitrous oxide and other CO₂, plus the emissions of every feed crop it eats. A published total, where listed, is for comparison only."
         : isComposite(food)
@@ -77,6 +78,7 @@ export const FIGURES: Figure[] = [
         ? ["pasture_ha_per_kg_output", "feed:", "yield_fraction", "lifetime_output_kg"]
         : ["yield_kg_ha", "yield_fraction", "cooked_weight_ratio", "ingredient:"],
     explanation: (food) =>
+      // Same three food kinds as above.
       food.type === "animal"
         ? "Grazing land plus the cropland to grow its feed, weighted by the Land Use sliders for the kind of land used."
         : isComposite(food)

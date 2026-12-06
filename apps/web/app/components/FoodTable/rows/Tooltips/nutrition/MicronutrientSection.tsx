@@ -3,6 +3,7 @@ import { MICRONUTRIENT_INFO, nutritionScale } from "../../../nutrition/FoodTable
 import { type DietSettings, dailyNeeds, type NutrientStandard, needsLabel } from "../../../nutrition/FoodTableRda";
 import { MICRONUTRIENT_KEYS, type NutritionDetail } from "../../../types/FoodTableTypes";
 import { dayScaleOf, needColor } from "./nutritionColors";
+import { PERCENT } from "@/lib/percent";
 
 type Props = { detail: NutritionDetail; diet?: DietSettings | null; standard: NutrientStandard };
 
@@ -33,7 +34,7 @@ export function MicronutrientSection({ detail, diet, standard }: Props) {
         const wholeDayPercent =
           dayScale == null
             ? null
-            : ((amount * dayScale * (diet?.absorption?.[key] ?? 1) + supplement) / needs[key]) * 100;
+            : ((amount * dayScale * (diet?.absorption?.[key] ?? 1) + supplement) / needs[key]) * PERCENT;
 
         return (
           <TooltipRow
@@ -52,7 +53,7 @@ export function MicronutrientSection({ detail, diet, standard }: Props) {
               <>
                 {amount.toLocaleString(undefined, { maximumSignificantDigits: 3 })} {unit}
                 <span className="ml-2 inline-block w-12 text-right text-neutral-400">
-                  {((amount / needs[key]) * 100).toFixed(0)}%
+                  {((amount / needs[key]) * PERCENT).toFixed(0)}%
                 </span>
                 {wholeDayPercent !== null && (
                   <span

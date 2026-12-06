@@ -1,4 +1,5 @@
 import type { MicronutrientKey } from "../types/FoodTableTypes";
+import type { SupplementKey } from "./FoodTableSupplements";
 
 // Some nutrients can only be absorbed up to a limit per meal, so eating a lot of one in a single meal
 // wastes the rest, while spreading the same amount over several meals absorbs more.
@@ -32,8 +33,8 @@ function absorbed(perMeal: number, key: MicronutrientKey): number {
 }
 
 /** Amount of a supplement pill's dose that is absorbed when taken in one sitting (all of it for nutrients with no limit). */
-export function absorbedFromDose(key: MicronutrientKey, dose: number): number {
-  return key in LIMITS ? absorbed(dose, key) : dose;
+export function absorbedFromDose(key: SupplementKey, dose: number): number {
+  return key in LIMITS ? absorbed(dose, key as MicronutrientKey) : dose;
 }
 
 /** Share of the nutrient absorbed when `daily` is eaten over `meals` meals a day (meals under 1 means

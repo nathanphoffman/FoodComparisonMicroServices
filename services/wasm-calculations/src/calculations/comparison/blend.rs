@@ -39,6 +39,7 @@ fn mass_shares(foods: &[FoodRow], diet: &Diet) -> Vec<(String, f64)> {
 /// number of units (its divisor). So an ingredient counts in proportion to
 /// mass × divisor.
 fn unit_weights(rows: &[ScoredRow], masses: &[(String, f64)]) -> (Vec<f64>, f64, bool) {
+    // Looks up a row by slug; ingredients with no row count as zero.
     let divisor_of = |slug: &str| rows.iter().find(|row| row.slug == slug).map_or(0.0, |row| row.divisor);
 
     // Units of the Compare By measure each ingredient contributes: its mass times its divisor.

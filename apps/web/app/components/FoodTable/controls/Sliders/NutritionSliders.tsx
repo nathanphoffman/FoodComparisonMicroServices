@@ -15,6 +15,7 @@ type NutritionSliderSettings = {
   format: (value: number) => string;
 };
 
+// Builds a label formatter for a unit, pluralising "pt".
 const points = (unit: string) => (value: number) => `${value} pt${value === 1 ? "" : "s"} / ${unit}`;
 
 // Helps first (protein quality sits right after protein: it only ever reduces the protein points), then harms, then the sugar allowance that tunes the sugar penalty.

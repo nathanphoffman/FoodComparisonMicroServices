@@ -1,10 +1,12 @@
 import { TooltipRow, TooltipSection } from "../../../../Table/Tooltip";
 import { nutritionScale } from "../../../nutrition/FoodTableCalculations";
 import type { DietSettings, NutrientStandard } from "../../../nutrition/FoodTableRda";
+import { SODIUM_KEY } from "../../../nutrition/FoodTableSupplements";
 import { dailyTargets, type Target, targetColor } from "../../../nutrition/FoodTableTargets";
 import { DEFAULT_NUTRITION_WEIGHTS } from "../../../scoring/FoodTableDefaults";
 import type { NutritionDetail } from "../../../types/FoodTableTypes";
 import { dayScaleOf, needColor } from "./nutritionColors";
+import { PERCENT } from "@/lib/percent";
 
 // Sugar beyond this many grams per gram of fiber is "free" sugar, the way the Nutrition Score counts it (at its default setting).
 const FREE_SUGAR_FIBER_ALLOWANCE = DEFAULT_NUTRITION_WEIGHTS.sugarAllowance;
@@ -15,7 +17,16 @@ const SMALLEST_FREE_SUGAR = 1e-9;
 // Amounts under this many grams get a decimal in the whole-day figure.
 const SMALL_AMOUNT_GRAMS = 10;
 
-type Row = { label: string; perHundred: number; unit: string; digits: number; target?: Target };
+type Row = {
+  label: string;
+  perHundred: number;
+  unit: string;
+  digits: number;
+  target?: Target;
+
+  /** Added on top of the food, per whole day (salt shaken on, not part of any food). */
+  extraPerDay?: number;
+};
 type Props = { detail: NutritionDetail; diet?: DietSettings | null; standard: NutrientStandard };
 
 const GOAL_WORD = { max: "limit", range: "target", min: "need" } as const;
@@ -35,6 +46,7 @@ export function MacroSection({ detail, diet, standard }: Props) {
     targets.sugar && detail.sugar != null && freeSugar !== null
       ? { ...targets.sugar, amount: targets.sugar.amount * (detail.sugar / Math.max(freeSugar, SMALLEST_FREE_SUGAR)) }
       : undefined;
+  const addedSodium = diet?.supplements?.[SODIUM_KEY] ?? 0;
   const rows: Row[] = [
     { label: "Total fat", perHundred: detail.fat * scale, unit: "g", digits: 1, target: targets.fat },
     { label: "Sat. fat", perHundred: detail.saturatedFat * scale, unit: "g", digits: 1, target: targets.satFat },
@@ -53,8 +65,17 @@ export function MacroSection({ detail, diet, standard }: Props) {
         ]
 
       : []),
-    ...(detail.sodium != null
-      ? [{ label: "Sodium", perHundred: detail.sodium * scale, unit: "mg", digits: 0, target: targets.sodium }]
+    ...(detail.sodium != null || addedSodium > 0
+      ? [
+          {
+            label: "Sodium",
+            perHundred: (detail.sodium ?? 0) * scale,
+            unit: "mg",
+            digits: 0,
+            target: targets.sodium,
+            extraPerDay: addedSodium,
+          },
+        ]
       : []),
     ...(detail.carbs != null
       ? [{ label: "Total carbs", perHundred: detail.carbs * scale, unit: "g", digits: 1, target: targets.carbs }]
@@ -80,8 +101,8 @@ function MacroAmount({ row, dayScale }: { row: Row; dayScale: number | null }) {
   const perHundred = `${row.perHundred.toFixed(row.digits)} ${row.unit}`;
 
   if (dayScale == null) return <>{perHundred}</>;
-  const wholeDay = row.perHundred * dayScale;
-  const percent = row.target ? (wholeDay / row.target.amount) * 100 : null;
+  const wholeDay = row.perHundred * dayScale + (row.extraPerDay ?? 0);
+  const percent = row.target ? (wholeDay / row.target.amount) * PERCENT : null;
   const color =
     row.target && percent !== null ? targetColor(percent, row.target.kind) || needColor(percent) : "text-green-300";
   const decimals = row.digits > 0 && wholeDay < SMALL_AMOUNT_GRAMS ? 1 : 0;

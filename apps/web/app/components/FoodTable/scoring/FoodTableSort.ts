@@ -75,6 +75,7 @@ export function useFoodTableSort() {
         const scoredA = scored.get(first.slug);
         const scoredB = scored.get(second.slug);
         const field = SORT_FIELDS[sortKey];
+        // Names come from the food itself; other keys read the scored row, or null if the key has no field.
         const valueA = sortKey === "name" ? first.name : field ? (scoredA?.[field] ?? null) : null;
         const valueB = sortKey === "name" ? second.name : field ? (scoredB?.[field] ?? null) : null;
 

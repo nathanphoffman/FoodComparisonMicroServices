@@ -1,6 +1,7 @@
 import { averageOf } from "@/lib/sumOf";
 import type { MicronutrientKey } from "../types/FoodTableTypes";
 import { MICRONUTRIENT_INFO } from "./FoodTableCalculations";
+import type { SupplementKey } from "./FoodTableSupplements";
 
 export type Sex = "male" | "female";
 
@@ -18,7 +19,7 @@ export type DietSettings = {
   absorption?: Partial<Record<MicronutrientKey, number>>;
 
   /** Absorbed amount per day of each vitamin / mineral taken as a supplement, in the nutrient's own unit. */
-  supplements?: Partial<Record<MicronutrientKey, number>>;
+  supplements?: Partial<Record<SupplementKey, number>>;
 };
 
 const LB_PER_KG = 2.20462;

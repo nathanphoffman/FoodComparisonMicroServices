@@ -31,6 +31,7 @@ impl DimensionCaps {
 
 // Shift that lifts the lowest nutrition score in the batch to NUTRITION_FLOOR.
 fn nutrition_offset(rows: &[ScoredRow]) -> f64 {
+    // Lowest finite nutrition score; rows without one are ignored.
     let lowest = rows.iter()
         .filter_map(|row| row.nutrition_score)
         .filter(|score| score.is_finite())
@@ -53,6 +54,7 @@ fn highest_ratio_in_batch(
         _ => return 1.0,
     };
 
+    // Only positive values count, since zero or missing would distort the comparison.
     rows.iter()
         .filter_map(|row| extract(row))
         .filter(|&food_score| food_score > 0.0)

@@ -41,6 +41,7 @@ function harmSections(detail: SentientHarmDetail): HarmSection[] {
   ];
 
   return sections
+    // Hide rows that scored nothing, then any section left empty.
     .map((section) => ({ ...section, rows: section.rows.filter(([, score]) => score > 0) }))
     .filter((section) => section.rows.length > 0);
 }

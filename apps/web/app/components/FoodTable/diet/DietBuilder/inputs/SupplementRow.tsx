@@ -1,5 +1,6 @@
-import { MICRONUTRIENT_INFO } from "../../../nutrition/FoodTableCalculations";
+import { SODIUM_KEY, SUPPLEMENT_INFO } from "../../../nutrition/FoodTableSupplements";
 import type { Supplement } from "../logic/DietSaved";
+import { PERCENT } from "@/lib/percent";
 
 const INPUT = "border border-neutral-200 rounded px-2 py-1 text-xs text-neutral-700 bg-white";
 
@@ -18,8 +19,8 @@ type Props = {
 
 /** One supplement line: dose per pill (in its unit or as % of daily need) and pills per week. */
 export function SupplementRow({ supplement, dailyNeed, onChange, onRemove }: Props) {
-  const { label, unit } = MICRONUTRIENT_INFO[supplement.key];
-  const shown = supplement.percent ? (supplement.dose / dailyNeed) * 100 : supplement.dose;
+  const { label, unit } = SUPPLEMENT_INFO[supplement.key];
+  const shown = supplement.percent ? (supplement.dose / dailyNeed) * PERCENT : supplement.dose;
 
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -33,7 +34,7 @@ export function SupplementRow({ supplement, dailyNeed, onChange, onRemove }: Pro
         onChange={(event) =>
           onChange({
             dose: supplement.percent
-              ? (positiveOrZero(event.target.value) / 100) * dailyNeed
+              ? (positiveOrZero(event.target.value) / PERCENT) * dailyNeed
               : positiveOrZero(event.target.value),
           })
         }
@@ -48,7 +49,7 @@ export function SupplementRow({ supplement, dailyNeed, onChange, onRemove }: Pro
         className={`${INPUT} px-1`}
       >
         <option value="unit">{unit}</option>
-        <option value="percent">% RDA</option>
+        <option value="percent">{supplement.key === SODIUM_KEY ? "% of limit" : "% RDA"}</option>
       </select>
       <span>per pill ×</span>
       <input
