@@ -11,11 +11,19 @@
       "serverReadyAction": {
         "pattern": "Local:\\s+(https?://\\S+)",
         "action": "startDebugging",
-        "name": "Browser (Brave)"
+        "name": "Browser (Firefox)"
       }
     },
     {
-      // Brave is Chromium, so VS Code can debug it like Chrome. Started by the config above once Next is ready.
+      // Needs the Firefox Debugger extension. Started by the config above once Next is ready.
+      "name": "Browser (Firefox)",
+      "type": "firefox",
+      "request": "launch",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/apps/web"
+    },
+    {
+      // Brave is Chromium, so VS Code can debug it like Chrome. To use it for F5, change the serverReadyAction name above to this one.
       "name": "Browser (Brave)",
       "type": "chrome",
       "request": "launch",

@@ -82,6 +82,7 @@ export function SupplementEditor({ saved, standard, onChange }: Props) {
             )
           }
 
+          // Removes by position, since two supplements can share a nutrient.
           onRemove={() => setSupplements(saved.supplements.filter((_, position) => position !== index))}
         />
       ))}

@@ -41,6 +41,8 @@ const THREONINE:                 f64 = 25.0;
 const TRYPTOPHAN:                f64 = 6.6;
 const VALINE:                    f64 = 40.0;
 
+const MILLIGRAMS_PER_GRAM: f64 = 1000.0;
+
 impl AminoAcids {
     /// Amino acid score (0–1): the food's weakest essential amino acid as a share of what the
     /// body needs, capped at 1. For each essential amino acid (methionine + cystine and
@@ -51,7 +53,7 @@ impl AminoAcids {
     /// so a food with incomplete data is never penalised.
     pub fn score(&self, protein_per_gram: f64) -> Option<f64> {
         if protein_per_gram <= 0.0 { return None; }
-        let per_protein = |grams_per_gram: f64| grams_per_gram * 1000.0 / protein_per_gram;
+        let per_protein = |grams_per_gram: f64| grams_per_gram * MILLIGRAMS_PER_GRAM / protein_per_gram;
         let sum = |first: Option<f64>, second: Option<f64>| Some(first? + second?);
         let ratios = [
             per_protein(self.histidine?)                                 / HISTIDINE,
@@ -70,56 +72,74 @@ impl AminoAcids {
     }
 }
 
+/// Test helper: a protein whose amino acids meet the FAO pattern, with lysine at `lysine_share` of what it needs.
+#[cfg(test)]
+pub(crate) fn meeting_requirements(protein_per_gram: f64, lysine_share: f64) -> AminoAcids {
+    let protein_share = |mg_per_g_protein: f64| Some(mg_per_g_protein / MILLIGRAMS_PER_GRAM * protein_per_gram);
+    const METHIONINE_MG_PER_G: f64 = 15.0;
+    const CYSTINE_MG_PER_G: f64 = 8.0;
+    const PHENYLALANINE_MG_PER_G: f64 = 25.0;
+    const TYROSINE_MG_PER_G: f64 = 16.0;
+
+    AminoAcids {
+        histidine: protein_share(HISTIDINE), isoleucine: protein_share(ISOLEUCINE), leucine: protein_share(LEUCINE),
+        lysine: protein_share(LYSINE * lysine_share),
+        methionine: protein_share(METHIONINE_MG_PER_G), cystine: protein_share(CYSTINE_MG_PER_G),
+        phenylalanine: protein_share(PHENYLALANINE_MG_PER_G), tyrosine: protein_share(TYROSINE_MG_PER_G),
+        threonine: protein_share(THREONINE), tryptophan: protein_share(TRYPTOPHAN), valine: protein_share(VALINE),
+        ..Default::default()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    const PROTEIN_PER_GRAM: f64 = 0.1;
+    const NO_PROTEIN: f64 = 0.0;
+    const SURPLUS_FACTOR: f64 = 3.0;
+    const HALF: f64 = 0.5;
+    const CYSTINE_MG_PER_G: f64 = 8.0;
+
     /// A protein that exactly meets every requirement (per gram of protein).
     fn complete(protein_per_gram: f64) -> AminoAcids {
-        let protein_share = |mg_per_g_protein: f64| Some(mg_per_g_protein / 1000.0 * protein_per_gram);
-
-        AminoAcids {
-            histidine: protein_share(16.0), isoleucine: protein_share(30.0), leucine: protein_share(61.0), lysine: protein_share(48.0),
-            methionine: protein_share(15.0), cystine: protein_share(8.0), phenylalanine: protein_share(25.0), tyrosine: protein_share(16.0),
-            threonine: protein_share(25.0), tryptophan: protein_share(6.6), valine: protein_share(40.0),
-            ..Default::default()
-        }
+        meeting_requirements(protein_per_gram, 1.0)
     }
 
     #[test]
     fn a_protein_that_meets_every_requirement_scores_one() {
-        assert!((complete(0.1).score(0.1).unwrap() - 1.0).abs() < 1e-9);
+        assert!((complete(PROTEIN_PER_GRAM).score(PROTEIN_PER_GRAM).unwrap() - 1.0).abs() < 1e-9);
     }
 
     #[test]
     fn surplus_amino_acids_do_not_score_above_one() {
-        let mut rich = complete(0.1);
-        rich.lysine = rich.lysine.map(|ratio| ratio * 3.0);
-        assert!((rich.score(0.1).unwrap() - 1.0).abs() < 1e-9);
+        let mut rich = complete(PROTEIN_PER_GRAM);
+        rich.lysine = rich.lysine.map(|ratio| ratio * SURPLUS_FACTOR);
+        assert!((rich.score(PROTEIN_PER_GRAM).unwrap() - 1.0).abs() < 1e-9);
     }
 
     #[test]
     fn the_weakest_amino_acid_sets_the_score() {
-        let mut wheat_like = complete(0.1);
-        wheat_like.lysine = wheat_like.lysine.map(|ratio| ratio * 0.5); // half the lysine needed
-        assert!((wheat_like.score(0.1).unwrap() - 0.5).abs() < 1e-9);
+        let mut wheat_like = complete(PROTEIN_PER_GRAM);
+        wheat_like.lysine = wheat_like.lysine.map(|ratio| ratio * HALF); // half the lysine needed
+        assert!((wheat_like.score(PROTEIN_PER_GRAM).unwrap() - HALF).abs() < 1e-9);
     }
 
     #[test]
     fn methionine_and_cystine_count_together() {
-        let mut low_methionine = complete(0.1);
+        let mut low_methionine = complete(PROTEIN_PER_GRAM);
         low_methionine.methionine = Some(0.0);
 
         // cystine alone is 8 of the 23 mg/g needed
-        assert!((low_methionine.score(0.1).unwrap() - 8.0 / 23.0).abs() < 1e-9);
+        assert!((low_methionine.score(PROTEIN_PER_GRAM).unwrap() - CYSTINE_MG_PER_G / METHIONINE_PLUS_CYSTINE).abs() < 1e-9);
     }
 
     #[test]
     fn missing_data_or_no_protein_gives_no_score() {
-        let mut partial = complete(0.1);
+        let mut partial = complete(PROTEIN_PER_GRAM);
         partial.tryptophan = None;
-        assert!(partial.score(0.1).is_none());
-        assert!(complete(0.1).score(0.0).is_none());
-        assert!(AminoAcids::default().score(0.1).is_none());
+        assert!(partial.score(PROTEIN_PER_GRAM).is_none());
+        assert!(complete(PROTEIN_PER_GRAM).score(NO_PROTEIN).is_none());
+        assert!(AminoAcids::default().score(PROTEIN_PER_GRAM).is_none());
     }
 }

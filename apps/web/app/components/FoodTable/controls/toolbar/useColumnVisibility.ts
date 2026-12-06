@@ -6,6 +6,7 @@ import type { ColConfig } from "../../types/FoodTableTypes";
 
 /** Which columns are showing, and a toggle for one. `onActiveColsChange` hears about every change, in table order. */
 export function useColumnVisibility(onActiveColsChange: (cols: ColConfig[]) => void) {
+  // Starts with the columns marked visible by default.
   const [visibleColumns, setVisibleColumns] = useState<Set<SortKey>>(
     () => new Set(COLUMN_CONFIG.filter((column) => column.defaultVisible).map((column) => column.key)),
   );

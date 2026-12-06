@@ -44,6 +44,7 @@ def sanitize_title(title: str) -> str:
     # Drop characters that are not allowed in file names, then squeeze runs of whitespace into one space.
     cleaned = re.sub(FORBIDDEN_CHARS, "", title)
 
+    # \s+ matches any run of spaces, tabs or newlines; each run becomes a single space.
     return re.sub(r"\s+", " ", cleaned).strip()
 
 

@@ -99,6 +99,7 @@ export const CAPTIVITY: ValueSliderSettings = {
 
 // ── Opinionated ───────────────────────────────────────────────────────────────
 
+// The slider is a power-mean exponent: 0 is the plain average, 1 the geometric mean, in between and beyond are blends.
 function describeWinDampening(value: number): string {
   if (value === 0) return "linear";
 

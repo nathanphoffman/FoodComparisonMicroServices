@@ -4,6 +4,7 @@ import type { SliderValues } from "../../types/FoodTableTypes";
 import type { Preset } from "./FoodTablePresetData";
 import { DEFAULT_PRESET_KEY, PRESETS } from "./FoodTablePresetData";
 
+// The preset used when the page first loads.
 const defaultPreset = () => PRESETS.find((preset) => preset.key === DEFAULT_PRESET_KEY)!;
 
 /** The slider values and which preset is highlighted. Reports every change to `onSliderValuesChange`. */

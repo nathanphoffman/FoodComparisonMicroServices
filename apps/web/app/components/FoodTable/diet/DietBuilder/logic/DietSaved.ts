@@ -108,6 +108,7 @@ export function sanitize(parsed: Saved | null, foods: { slug: string }[]): Saved
       : [],
     // Drop foods that no longer exist.
     ingredients: parsed.ingredients
+      // Keep an ingredient only if its food still exists and its level is a real number.
       .filter((ingredient) => foods.some((food) => food.slug === ingredient.slug) && Number.isFinite(ingredient.level))
       .map((ingredient) => ({ ...ingredient, fine: !!ingredient.fine })),
   };

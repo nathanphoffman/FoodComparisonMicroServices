@@ -66,6 +66,7 @@ export function aminoAcidProfile(detail: Pick<NutritionDetail, "protein" | "amin
     const parts = keys.map(perProtein);
 
     if (parts.some((part) => part == null)) return [];
+    // Add up the amino acids in the group (the weakest group sets the score later).
     const mgPerGramProtein = parts.reduce<number>((sum, part) => sum + part!, 0);
 
     return [{ label, mgPerGramProtein, needed, share: mgPerGramProtein / needed }];

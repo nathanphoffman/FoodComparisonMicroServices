@@ -51,6 +51,7 @@ export function useIngredientEditing({ foods, saved, updateFoods, markActive }: 
 
   const available = [...foods]
     .sort((first, second) => first.name.localeCompare(second.name))
+    // Foods already in the diet are left out of the "add" list.
     .filter((food) => !ingredients.some((ingredient) => ingredient.slug === food.slug));
 
   return {

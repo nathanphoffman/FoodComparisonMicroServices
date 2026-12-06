@@ -9,6 +9,7 @@ import { buildScoreInput, type ScoreInput } from "./FoodTableWasmQuery";
 // ── Lazy WASM loader — dynamic import; webpack handles .wasm initialization ──
 
 let wasmReady = false;
+// Filled in by the lazy loader below, so it is null until the WASM module has loaded.
 let wasmScore: ((input: ScoreInput) => ScoredRow[]) | null = null;
 
 /**

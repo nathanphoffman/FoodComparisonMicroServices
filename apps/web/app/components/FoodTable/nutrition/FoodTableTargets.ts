@@ -59,6 +59,7 @@ const TRANS_FAT_PCT: PerStandard<number> = { who: 1 };
 const CARBS_PCT: PerStandard<number> = { us: 55, eu: 52.5, japan: 57.5, china: 57.5, who: 65 };
 const FREE_SUGAR_PCT: PerStandard<number> = { us: 10, china: 10, who: 10 };
 
+// A [male, female] pair resolves to one value by sex, or their average when sex is unknown.
 function pick(value: number | Pair, sex: Sex | null): number {
   if (typeof value === "number") return value;
 
@@ -209,6 +210,7 @@ export function targetColor(percent: number, kind: TargetKind): string {
 /** The scale in words for the explainer, e.g. "under 50% is red, 50–75% orange and over 75% blue". */
 export function describeScale(scale: ColorScale): string {
   const { bands, beyond, aroundTarget, exclusive } = scale;
+  // One phrase per colour band; the last band is added after the loop because its wording differs.
   const parts = bands.map((band, position) => {
     if (aroundTarget) return `${100 - band.upTo}–${100 + band.upTo}% ${position === 0 ? "is " : ""}${band.color}`;
 

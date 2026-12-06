@@ -7,6 +7,7 @@ export const ONE_TRILLION = 1e12;
 const ONE_THOUSAND = 1_000;
 const ONE_QUADRILLION = 1e15;
 
+// Picks the largest suffix (B, M, K) the count reaches, so big numbers stay short.
 export function formatNeurons(neuronCount: number): string {
   if (neuronCount >= ONE_BILLION) return `${(neuronCount / ONE_BILLION).toFixed(0)}B`;
 
@@ -17,6 +18,7 @@ export function formatNeurons(neuronCount: number): string {
   return String(neuronCount);
 }
 
+// Picks the largest suffix (P, T, G, M) the value reaches, so big numbers stay short.
 export function formatIntelligenceValue(value: number): string {
   if (value >= ONE_QUADRILLION) return `${(value / ONE_QUADRILLION).toFixed(1)}P`;
 

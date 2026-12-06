@@ -48,6 +48,7 @@ const FIELD_LABELS: Record<string, string> = {
   wild_fish_lifespan_years: "Wild fish lifespan (years)",
 };
 
+// Fields like "feed:wheat" carry a name after the colon; plain fields use the label table or their own name.
 export function fieldLabel(field: string): string {
   const [group, name] = field.split(":");
 

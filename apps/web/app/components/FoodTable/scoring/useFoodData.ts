@@ -13,6 +13,7 @@ export function useFoodData(dataRegion: DataRegion) {
   useEffect(() => {
     let cancelled = false;
 
+    // Loads the WASM scorer and the foods together; `cancelled` stops a slow response from overwriting a newer region.
     async function fetchFoods() {
       try {
         await loadWasm();

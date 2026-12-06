@@ -39,6 +39,7 @@ export const FOOD_FILTERS: FoodFilter[] = [
 
 export const DEFAULT_FOOD_FILTER = "all";
 
+// A food matches when its category or any of its tags is one the filter lists. Filters that list neither match everything.
 function matchesFoodFilter(food: RawFood, filterKey: string): boolean {
   const filter = FOOD_FILTERS.find((candidate) => candidate.key === filterKey);
 

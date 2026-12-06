@@ -13,6 +13,8 @@ mod slider_query;
 use serde::Deserialize;
 
 pub use amino_acids::AminoAcids;
+#[cfg(test)]
+pub(crate) use amino_acids::meeting_requirements;
 pub use food_row::{FoodRow, FOOD_TYPE_ANIMAL, FOOD_TYPE_PLANT};
 pub use land_types::LandTypes;
 pub use nutrition_weights::NutritionWeights;

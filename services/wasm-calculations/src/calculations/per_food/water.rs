@@ -1,5 +1,8 @@
 use crate::models::{FoodRow, SliderQuery, WaterDetail, FOOD_TYPE_ANIMAL};
 
+// The water sliders are percentages of the green and grey water that counts.
+const PERCENT: f64 = 100.0;
+
 /// Water used per kg: blue water in full plus the green and grey shares the sliders allow; animals use their feed's water.
 pub(super) fn effective_water(food: &FoodRow, query: &SliderQuery) -> (f64, WaterDetail) {
     let (green_water, blue_water, grey_water) = if food.food_type == FOOD_TYPE_ANIMAL {
@@ -12,8 +15,8 @@ pub(super) fn effective_water(food: &FoodRow, query: &SliderQuery) -> (f64, Wate
 
     if let (Some(green), Some(blue)) = (green_water, blue_water) {
         let total = blue
-            + (query.green_water / 100.0) * green
-            + (query.grey_water  / 100.0) * grey_water.unwrap_or(0.0);
+            + (query.green_water / PERCENT) * green
+            + (query.grey_water  / PERCENT) * grey_water.unwrap_or(0.0);
 
         return (total, detail);
     }

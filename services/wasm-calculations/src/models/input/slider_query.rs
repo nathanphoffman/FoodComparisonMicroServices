@@ -99,16 +99,26 @@ pub struct Diet {
     pub ingredients: Vec<DietIngredient>,
 }
 
-fn default_zero_better_multiplier() -> f64 { 2.0 }
+const DEFAULT_ZERO_BETTER_MULTIPLIER: f64 = 2.0;
 
-fn default_priority()               -> f64 { 1.0 }
+fn default_zero_better_multiplier() -> f64 { DEFAULT_ZERO_BETTER_MULTIPLIER }
 
-fn default_win_dampening()          -> f64 { 1.0 }
+const DEFAULT_PRIORITY: f64 = 1.0;
+
+fn default_priority() -> f64 { DEFAULT_PRIORITY }
+
+const DEFAULT_WIN_DAMPENING: f64 = 1.0;
+
+fn default_win_dampening() -> f64 { DEFAULT_WIN_DAMPENING }
 
 // Keep in sync with DEFAULT_OVER_HUNTING / DEFAULT_OVER_GATHERING in OverHuntingSlider.tsx / OverGatheringSlider.tsx.
-fn default_over_hunting_factor()    -> f64 { 2.5 }
+const DEFAULT_OVER_HUNTING_FACTOR: f64 = 2.5;
 
-fn default_over_gathering_factor()  -> f64 { 1.5 }
+fn default_over_hunting_factor() -> f64 { DEFAULT_OVER_HUNTING_FACTOR }
+
+const DEFAULT_OVER_GATHERING_FACTOR: f64 = 1.5;
+
+fn default_over_gathering_factor() -> f64 { DEFAULT_OVER_GATHERING_FACTOR }
 
 // Keep in sync with DEFAULT_LAND_TYPE_WEIGHTS in LandTypeSliders.tsx.
 // Chaudhary & Brooks (2018) biodiversity factors per biome, relative to temperate forest.
@@ -123,20 +133,38 @@ pub(super) fn default_land_type_weights() -> LandTypes {
     }
 }
 
-fn default_calorie_weight()               -> f64 { 50.0 }
+const DEFAULT_CALORIE_WEIGHT: f64 = 50.0;
 
-fn default_protein_weight()               -> f64 { 20.0 }
+fn default_calorie_weight() -> f64 { DEFAULT_CALORIE_WEIGHT }
 
-fn default_green_water()                  -> f64 { 25.0 }
+const DEFAULT_PROTEIN_WEIGHT: f64 = 20.0;
 
-fn default_grey_water()                   -> f64 { 25.0 }
+fn default_protein_weight() -> f64 { DEFAULT_PROTEIN_WEIGHT }
 
-fn default_kill_multiplier()              -> f64 { 1.0 }
+const DEFAULT_GREEN_WATER: f64 = 25.0;
 
-fn default_captivity_multiplier()         -> f64 { 1.0 }
+fn default_green_water() -> f64 { DEFAULT_GREEN_WATER }
 
-fn default_neuron_exponent()              -> f64 { 1.5 }
+const DEFAULT_GREY_WATER: f64 = 25.0;
 
-fn default_weight_exponent()              -> f64 { 0.75 }
+fn default_grey_water() -> f64 { DEFAULT_GREY_WATER }
 
-fn default_final_intelligence_exponent()  -> f64 { 1.0 }
+const DEFAULT_KILL_MULTIPLIER: f64 = 1.0;
+
+fn default_kill_multiplier() -> f64 { DEFAULT_KILL_MULTIPLIER }
+
+const DEFAULT_CAPTIVITY_MULTIPLIER: f64 = 1.0;
+
+fn default_captivity_multiplier() -> f64 { DEFAULT_CAPTIVITY_MULTIPLIER }
+
+const DEFAULT_NEURON_EXPONENT: f64 = 1.5;
+
+fn default_neuron_exponent() -> f64 { DEFAULT_NEURON_EXPONENT }
+
+const DEFAULT_WEIGHT_EXPONENT: f64 = 0.75;
+
+fn default_weight_exponent() -> f64 { DEFAULT_WEIGHT_EXPONENT }
+
+const DEFAULT_FINAL_INTELLIGENCE_EXPONENT: f64 = 1.0;
+
+fn default_final_intelligence_exponent() -> f64 { DEFAULT_FINAL_INTELLIGENCE_EXPONENT }

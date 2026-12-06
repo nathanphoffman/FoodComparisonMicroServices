@@ -36,6 +36,7 @@ class LookupTables:
 
     @classmethod
     def build(cls, food_data: CategoryData, pesticides: list[Pesticide]) -> "LookupTables":
+        """Indexes every table by the id other tables use to find it, so inserts never scan a list."""
         return cls(
             food_by_id={food["id"]: food for food in food_data.foods},
             plant_by_food_id={plant["food_id"]: plant for plant in food_data.plants},

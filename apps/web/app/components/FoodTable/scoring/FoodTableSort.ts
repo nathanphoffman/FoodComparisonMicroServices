@@ -54,6 +54,7 @@ export function useFoodTableSort() {
   const [sortKey, setSortKey] = useState<SortKey | null>("finalScore");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
 
+  // Clicking the same column flips the direction; a new column starts with its natural direction.
   function handleSort(key: SortKey) {
     if (sortKey === key) setSortDir((direction) => (direction === "asc" ? "desc" : "asc"));
     else {
@@ -77,6 +78,7 @@ export function useFoodTableSort() {
         const field = SORT_FIELDS[sortKey];
         // Names come from the food itself; other keys read the scored row, or null if the key has no field.
         const valueA = sortKey === "name" ? first.name : field ? (scoredA?.[field] ?? null) : null;
+        // Same lookup for the second food.
         const valueB = sortKey === "name" ? second.name : field ? (scoredB?.[field] ?? null) : null;
 
         // A food with no value goes last whichever way the column is sorted, so gaps never lead the table.

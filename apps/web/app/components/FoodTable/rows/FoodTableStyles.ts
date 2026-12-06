@@ -14,6 +14,7 @@ type Test = "below" | "atMost" | "above" | "atLeast";
 /** The first rule a value passes sets its tone; a value that passes none gets `otherwise`. */
 type ToneScale = { rules: { tone: Tone; test: Test; value: number }[]; otherwise: Tone };
 
+// How each kind of test compares a value to its limit.
 const PASSES: Record<Test, (value: number, limit: number) => boolean> = {
   below: (value, limit) => value < limit,
   atMost: (value, limit) => value <= limit,
