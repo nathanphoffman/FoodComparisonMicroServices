@@ -27,7 +27,7 @@ pub(super) fn compute_nutrition_score(food: &FoodRow, weights: &NutritionWeights
 /// essential amino acid falls short of what the body needs. `slider` (0–1) is how much of the
 /// shortfall is taken off. Foods with no amino acid data keep all their protein points.
 fn protein_quality_factor(amino_acids: Option<&AminoAcids>, protein_per_gram: f64, slider: f64) -> f64 {
-    let amino_score = amino_acids.and_then(|amino_acids_present| amino_acids_present.score(protein_per_gram)).unwrap_or(1.0);
+    let amino_score = amino_acids.and_then(|amino_acids_present| amino_acids_present.amino_acid_score(protein_per_gram)).unwrap_or(1.0);
 
     1.0 - slider.clamp(0.0, 1.0) * (1.0 - amino_score)
 }

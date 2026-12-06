@@ -51,7 +51,7 @@ impl AminoAcids {
     /// (wheat is short on lysine and scores ~0.5; eggs and meat score 1).
     /// None when the food has no protein or any of the essential amino acids is unreported,
     /// so a food with incomplete data is never penalised.
-    pub fn score(&self, protein_per_gram: f64) -> Option<f64> {
+    pub fn amino_acid_score(&self, protein_per_gram: f64) -> Option<f64> {
         if protein_per_gram <= 0.0 { return None; }
         let per_protein = |grams_per_gram: f64| grams_per_gram * MILLIGRAMS_PER_GRAM / protein_per_gram;
         let sum = |first: Option<f64>, second: Option<f64>| Some(first? + second?);
@@ -108,21 +108,21 @@ mod tests {
 
     #[test]
     fn a_protein_that_meets_every_requirement_scores_one() {
-        assert!((complete(PROTEIN_PER_GRAM).score(PROTEIN_PER_GRAM).unwrap() - 1.0).abs() < 1e-9);
+        assert!((complete(PROTEIN_PER_GRAM).amino_acid_score(PROTEIN_PER_GRAM).unwrap() - 1.0).abs() < 1e-9);
     }
 
     #[test]
     fn surplus_amino_acids_do_not_score_above_one() {
         let mut rich = complete(PROTEIN_PER_GRAM);
         rich.lysine = rich.lysine.map(|ratio| ratio * SURPLUS_FACTOR);
-        assert!((rich.score(PROTEIN_PER_GRAM).unwrap() - 1.0).abs() < 1e-9);
+        assert!((rich.amino_acid_score(PROTEIN_PER_GRAM).unwrap() - 1.0).abs() < 1e-9);
     }
 
     #[test]
     fn the_weakest_amino_acid_sets_the_score() {
         let mut wheat_like = complete(PROTEIN_PER_GRAM);
         wheat_like.lysine = wheat_like.lysine.map(|ratio| ratio * HALF); // half the lysine needed
-        assert!((wheat_like.score(PROTEIN_PER_GRAM).unwrap() - HALF).abs() < 1e-9);
+        assert!((wheat_like.amino_acid_score(PROTEIN_PER_GRAM).unwrap() - HALF).abs() < 1e-9);
     }
 
     #[test]
@@ -131,15 +131,15 @@ mod tests {
         low_methionine.methionine = Some(0.0);
 
         // cystine alone is 8 of the 23 mg/g needed
-        assert!((low_methionine.score(PROTEIN_PER_GRAM).unwrap() - CYSTINE_MG_PER_G / METHIONINE_PLUS_CYSTINE).abs() < 1e-9);
+        assert!((low_methionine.amino_acid_score(PROTEIN_PER_GRAM).unwrap() - CYSTINE_MG_PER_G / METHIONINE_PLUS_CYSTINE).abs() < 1e-9);
     }
 
     #[test]
     fn missing_data_or_no_protein_gives_no_score() {
         let mut partial = complete(PROTEIN_PER_GRAM);
         partial.tryptophan = None;
-        assert!(partial.score(PROTEIN_PER_GRAM).is_none());
-        assert!(complete(PROTEIN_PER_GRAM).score(NO_PROTEIN).is_none());
-        assert!(AminoAcids::default().score(PROTEIN_PER_GRAM).is_none());
+        assert!(partial.amino_acid_score(PROTEIN_PER_GRAM).is_none());
+        assert!(complete(PROTEIN_PER_GRAM).amino_acid_score(NO_PROTEIN).is_none());
+        assert!(AminoAcids::default().amino_acid_score(PROTEIN_PER_GRAM).is_none());
     }
 }
