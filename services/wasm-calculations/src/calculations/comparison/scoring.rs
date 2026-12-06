@@ -56,7 +56,7 @@ fn highest_ratio_in_batch(
 
     // Only positive values count, since zero or missing would distort the comparison.
     rows.iter()
-        .filter_map(|row| extract(row))
+        .filter_map(extract)
         .filter(|&food_score| food_score > 0.0)
         .map(|food_score| reference_value / food_score)
         // Keep the largest ratio: start at 1.0 and let f64::max pull it up.
