@@ -38,6 +38,7 @@ export const METRICS: Metric[] = [
         ? null
         : {
             value: rawLandM2PerKg * kg * (perDay ? DAYS_PER_YEAR : 1),
+            // Yearly figure for a daily diet, otherwise a per-1,000-kcal figure.
             unit: perDay ? "m² of land / year" : "m² / 1,000 kcal",
           },
   },

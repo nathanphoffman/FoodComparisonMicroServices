@@ -60,7 +60,7 @@ export function LandTypeSliders({ onChange }: { onChange?: (weights: LandTypes) 
         </button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-x-6">
-        {KEYS.map((key) => (
+        {/* one slider per land type */ KEYS.map((key) => (
           <div key={key} className="flex flex-col gap-1">
             <div className="flex justify-between text-xs text-neutral-500">
               <span>{LAND_TYPE_LABELS[key]}</span>

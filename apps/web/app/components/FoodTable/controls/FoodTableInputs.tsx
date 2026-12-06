@@ -45,6 +45,7 @@ export const FoodTableInputs = memo(function FoodTableInputs({
     <>
       <FoodTablePresets selected={activePreset} onSelect={applyPreset} />
       <button
+        // Functional update flips the latest value, so rapid clicks never use a stale one.
         onClick={() => setShowControls((shown) => !shown)}
         className="md:hidden mb-3 w-full text-sm text-neutral-600 border border-neutral-200 rounded px-3 py-2 flex items-center justify-between bg-white"
       >

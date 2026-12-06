@@ -53,6 +53,7 @@ def _sourced_fields(item: dict):
 
 def _is_sourced_array(value: object) -> bool:
     """True for a non-empty list in which every entry has both a value and a source."""
+
     return (
         isinstance(value, list)
         and bool(value)

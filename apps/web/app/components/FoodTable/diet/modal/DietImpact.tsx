@@ -27,6 +27,7 @@ export function DietImpact({ row, others, unit, amounts, benchmark }: Props) {
   const basis: Basis | null = !caloriesPerGram
     ? null
     : dailyCalories
+      // Chain: no diet gives 1 kg; otherwise convert the daily calories to kg.
       ? { kg: dailyCalories / (caloriesPerGram * GRAMS_PER_KG), perDay: true, rawLandM2PerKg }
       : { kg: 1 / caloriesPerGram, perDay: false, rawLandM2PerKg };
 

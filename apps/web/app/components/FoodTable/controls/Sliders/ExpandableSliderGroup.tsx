@@ -24,6 +24,7 @@ export function ExpandableSliderGroup({
     <div className="flex flex-col gap-3 border border-neutral-100 rounded-lg p-3">
       <button
         type="button"
+        // Functional update flips the latest value, so rapid clicks never use a stale one.
         onClick={() => setOpen((prev) => !prev)}
         className="flex items-center justify-between w-full text-left group"
       >

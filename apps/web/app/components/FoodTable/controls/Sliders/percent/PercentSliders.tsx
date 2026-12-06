@@ -45,7 +45,7 @@ export function PercentSliders<LevelKey extends string>({
         </button>
       </div>
       <div className="flex flex-col md:flex-row gap-4 md:gap-6">
-        {keys.map((key) => (
+        {/* one column per level key */ keys.map((key) => (
           <PercentSliderColumn
             key={key}
             label={labels[key]}

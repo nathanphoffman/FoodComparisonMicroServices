@@ -120,6 +120,7 @@ export function finalScoreMath(food: RawFood, row: ScoredRow, context: MathConte
     Math.abs(detail.exponent) < 1e-9
       ? "weighted geometric mean"
       : detail.exponent === 1
+        // An exponent of 1 is a plain average; any other exponent is a power mean.
         ? "weighted average"
         : `weighted power mean (exponent ${formatNumber(detail.exponent)}, from the Win Dampening slider)`;
   steps.push({

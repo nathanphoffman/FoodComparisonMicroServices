@@ -34,6 +34,7 @@ export function usePercentLevels<LevelKey extends string>(
   defaultLevels: Levels<LevelKey> | undefined,
   onChange?: (shares: Levels<LevelKey>) => void,
 ) {
+  // Lazy initializer, so the default levels are only built on the first render.
   const [levels, setLevels] = useState<Levels<LevelKey>>(() => defaultLevels ?? equalLevels(keys));
   const debouncedOnChange = useDebouncedCallback(onChange, DEBOUNCE_MS);
 

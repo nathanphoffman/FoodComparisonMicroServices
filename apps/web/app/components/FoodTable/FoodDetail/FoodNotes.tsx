@@ -18,8 +18,7 @@ function Notes({ notes }: { notes: string | null }) {
   return (
     <div className="space-y-3">
       <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-500">How we got these numbers</h3>
-      {/* A blank line (newline, optional spaces, newline) in the notes starts a new paragraph. */}
-      {notes.split(/\n\s*\n/).map((paragraph, index) => (
+      {/* a blank line (newline, optional spaces, newline) starts a new paragraph */ notes.split(/\n\s*\n/).map((paragraph, index) => (
         <p key={index}>{paragraph}</p>
       ))}
 

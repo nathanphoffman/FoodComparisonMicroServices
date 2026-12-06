@@ -27,6 +27,7 @@ type Row = {
   /** Added on top of the food, per whole day (salt shaken on, not part of any food). */
   extraPerDay?: number;
 };
+
 type Props = { detail: NutritionDetail; diet?: DietSettings | null; standard: NutrientStandard };
 
 const GOAL_WORD = { max: "limit", range: "target", min: "need" } as const;
@@ -76,6 +77,7 @@ export function MacroSection({ detail, diet, standard }: Props) {
             extraPerDay: addedSodium,
           },
         ]
+
       : []),
     ...(detail.carbs != null
       ? [{ label: "Total carbs", perHundred: detail.carbs * scale, unit: "g", digits: 1, target: targets.carbs }]
@@ -90,7 +92,7 @@ export function MacroSection({ detail, diet, standard }: Props) {
   return (
     <TooltipSection title="Nutrition (per 100 cal)">
       {rows.map((row) => (
-        <TooltipRow key={row.label} label={row.label} value={<MacroAmount row={row} dayScale={dayScale} />} />
+        <TooltipRow key={row.label} label={row.label} value={<MacroAmount row={row} dayScale={dayScale} />} /> // one row per macronutrient
       ))}
 
     </TooltipSection>

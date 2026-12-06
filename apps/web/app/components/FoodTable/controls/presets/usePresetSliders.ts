@@ -10,6 +10,7 @@ const defaultPreset = () => PRESETS.find((preset) => preset.key === DEFAULT_PRES
 /** The slider values and which preset is highlighted. Reports every change to `onSliderValuesChange`. */
 export function usePresetSliders(onSliderValuesChange: (values: SliderValues) => void) {
   const [sliderValues, setSliderValues] = useState<SliderValues>(DEFAULT_SLIDER_VALUES);
+
   // Presets reset the sliders by remounting them (sliderResetKey) with the
   // preset's values. Any manual change afterwards clears the highlight.
   const [activePreset, setActivePreset] = useState<string | null>(DEFAULT_PRESET_KEY);

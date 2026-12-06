@@ -28,7 +28,7 @@ type Props = {
 export function IngredientList({ ingredients, percents, caloriesPerDay, onSlide, onFineChange, onRemove }: Props) {
   return (
     <div className="flex flex-col gap-1.5 pt-1">
-      {ingredients.map((ing, idx) => {
+      {/* one row per ingredient */ ingredients.map((ing, idx) => {
         const dailyCalories = caloriesPerDay(ing.slug);
 
         return (

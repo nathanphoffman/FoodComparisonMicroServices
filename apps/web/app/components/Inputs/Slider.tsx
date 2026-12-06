@@ -1,4 +1,5 @@
 import { PERCENT } from "@/lib/percent";
+
 export function Slider({
   min = 0,
   max = 100,

@@ -36,7 +36,7 @@ export function FigureTile({ figure, label, food, scoredRow, mathContext, detail
           {label}
         </span>
         <span className="text-base font-semibold tabular-nums">
-          {value == null ? "—" : value === 0 && figure.tone ? "None" : figure.format(value)}
+          {/* no data shows a dash; zero on a toned figure reads None */ value == null ? "—" : value === 0 && figure.tone ? "None" : figure.format(value)}
         </span>
         <svg
           className={`h-4 w-4 shrink-0 opacity-60 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}

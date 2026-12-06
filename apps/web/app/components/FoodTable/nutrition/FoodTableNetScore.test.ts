@@ -16,6 +16,7 @@ describe("netNutritionScore", () => {
         WEIGHTS,
       ),
     ).toBeNull();
+
     expect(
       netNutritionScore(
         5,

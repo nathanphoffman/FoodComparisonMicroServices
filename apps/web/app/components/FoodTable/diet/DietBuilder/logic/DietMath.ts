@@ -100,6 +100,7 @@ export function settingsOf(state: Saved, foods: BuilderFood[]): DietSettings {
   // The share of each absorption-limited nutrient that still counts, from each food's daily amount and meals per day.
   const all: Partial<Record<MicronutrientKey, number>> = {};
   const counted: Partial<Record<MicronutrientKey, number>> = {};
+
   // Totals each nutrient twice: everything eaten, and only what can be absorbed.
   state.ingredients.forEach((ing, position) => {
     const food = foods.find((candidate) => candidate.slug === ing.slug);

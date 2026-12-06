@@ -7,6 +7,7 @@ import {
   SUPPLEMENT_KEYS,
   type SupplementKey,
 } from "../../../nutrition/FoodTableSupplements";
+
 import { sodiumLimitMg } from "../../../nutrition/FoodTableTargets";
 import { DEFAULT_PILLS_PER_WEEK, type Saved, type Supplement } from "../logic/DietSaved";
 import { MultivitaminForm } from "./MultivitaminForm";
@@ -69,11 +70,12 @@ export function SupplementEditor({ saved, standard, onChange }: Props) {
           onChange={(pillAbsorption) => onChange({ pillAbsorption })}
         />
       </SliderRow>
-      {saved.supplements.map((supplement, index) => (
+      {/* one row per supplement */ saved.supplements.map((supplement, index) => (
         <SupplementRow
           key={index}
           supplement={supplement}
           dailyNeed={needs[supplement.key]}
+          // Rewrites only the edited supplement and keeps the others in place.
           onChange={(patch) =>
             setSupplements(
               saved.supplements.map((existing, position) =>

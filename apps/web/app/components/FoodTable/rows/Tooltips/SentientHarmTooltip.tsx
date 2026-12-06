@@ -79,7 +79,7 @@ export function SentientHarmTooltip({ detail, divisor = 1, killMultiplier, total
     <Tooltip
       content={
         <>
-          {sections.map((section) => (
+          {/* one section per harm category */ sections.map((section) => (
             <TooltipSection key={section.title} title={section.title}>
               {section.rows.map(([label, score]) => (
                 <TooltipRow key={label} label={label} value={showScore(score, section.accidental)} />

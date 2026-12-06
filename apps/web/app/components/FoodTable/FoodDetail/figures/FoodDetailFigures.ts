@@ -63,6 +63,7 @@ export const FIGURES: Figure[] = [
     explanation: (food) =>
       // Animal, composite and plant foods are each worked out differently.
       food.type === "animal"
+        // Chain: animal, then composite, then plain plant, each explained differently.
         ? "The animal's own methane, nitrous oxide and other CO₂, plus the emissions of every feed crop it eats. A published total, where listed, is for comparison only."
         : isComposite(food)
           ? "Each ingredient's farm emissions (from its own entry) plus the factory, packaging and transport emissions below."
@@ -80,6 +81,7 @@ export const FIGURES: Figure[] = [
     explanation: (food) =>
       // Same three food kinds as above.
       food.type === "animal"
+        // Chain: animal, then composite, then plain plant, each explained differently.
         ? "Grazing land plus the cropland to grow its feed, weighted by the Land Use sliders for the kind of land used."
         : isComposite(food)
           ? "Land for each ingredient, from the ingredient's own yield, weighted by the Land Use sliders."
@@ -125,6 +127,7 @@ export const FIGURES: Figure[] = [
           ],
     explanation: (food) =>
       food.type === "animal"
+        // Animals count feed water too, so the wording differs from plants.
         ? "Rainwater used by its pasture plus the water to grow its feed. Green and grey water are weighted by the water sliders."
         : "Blue (irrigation) water counts in full; green (rain) and grey (pollution-dilution) water are weighted by the water sliders.",
   },
@@ -164,6 +167,7 @@ export const FIGURES: Figure[] = [
         : ["yield_kg_ha", "pesticide_kg_ha", "pesticide:", "ingredient:"],
     explanation: (food) =>
       food.type === "animal"
+        // Animals also harm wildlife through feed crops and pasture, so the wording differs.
         ? "Direct kill and captivity, plus wildlife killed by its feed crops (pesticides and land clearing), its pasture and any bycatch."
         : "Insects, bees and soil life killed by pesticides, plus wildlife displaced by clearing the land, per unit of food.",
   },

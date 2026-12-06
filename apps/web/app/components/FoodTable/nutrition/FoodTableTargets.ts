@@ -210,6 +210,7 @@ export function targetColor(percent: number, kind: TargetKind): string {
 /** The scale in words for the explainer, e.g. "under 50% is red, 50–75% orange and over 75% blue". */
 export function describeScale(scale: ColorScale): string {
   const { bands, beyond, aroundTarget, exclusive } = scale;
+
   // One phrase per colour band; the last band is added after the loop because its wording differs.
   const parts = bands.map((band, position) => {
     if (aroundTarget) return `${100 - band.upTo}–${100 + band.upTo}% ${position === 0 ? "is " : ""}${band.color}`;

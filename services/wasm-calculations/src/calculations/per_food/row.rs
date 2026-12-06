@@ -55,6 +55,7 @@ pub(in crate::calculations) fn compute_row(food: &FoodRow, query: &SliderQuery, 
     // None when the food has none of the Compare By unit (e.g. oil when comparing
     // by protein only): every per-unit value is then undefined, not per-kg.
     let divisor = compute_divisor(food, query, norms);
+
     // Divides a raw value by the divisor, staying None when there is no divisor.
     let per_unit = |raw: f64| divisor.map(|divisor_value| raw / divisor_value);
 

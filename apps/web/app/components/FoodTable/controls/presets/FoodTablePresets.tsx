@@ -16,7 +16,7 @@ export function FoodTablePresets({
     <div className="mb-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-xs font-medium text-neutral-500 uppercase tracking-wide mr-1">Presets</span>
-        {PRESETS.map((preset) => {
+        {/* one button per preset */ PRESETS.map((preset) => {
           const isActive = preset.key === selected;
 
           return (

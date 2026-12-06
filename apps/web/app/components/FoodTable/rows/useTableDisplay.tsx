@@ -40,6 +40,7 @@ export function useTableDisplay({ rawFoods, scored, foodFilter, activeCols, slid
   // doesn't re-render every row and its tooltips.
   const rows = useMemo(
     () =>
+      // One table row per displayed food; cells come from the active columns.
       displayRows.map((food) => (
         <Row key={food.slug} className={isDietSlug(food.slug) ? "bg-yellow-50" : undefined}>
           {activeCols.map((column) => foodTableCell(column.key, food, scored.get(food.slug), cellContext))}

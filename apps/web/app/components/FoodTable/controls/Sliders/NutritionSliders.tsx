@@ -112,7 +112,7 @@ export function NutritionSliders({
         </button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-x-6">
-        {KEYS.map((key) => (
+        {/* one slider per nutrient */ KEYS.map((key) => (
           <div key={key} className="flex flex-col gap-1">
             <div className="flex justify-between text-xs text-neutral-500">
               <span>{SETTINGS[key].label}</span>

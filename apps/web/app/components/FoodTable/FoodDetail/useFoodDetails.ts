@@ -9,6 +9,7 @@ export function useFoodDetails(slug: string) {
   useEffect(() => {
     const controller = new AbortController();
     fetch(`/api/foods/${encodeURIComponent(slug)}/details`, { signal: controller.signal })
+      // Chain: a bad HTTP status throws so it lands in the catch like a network error.
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 

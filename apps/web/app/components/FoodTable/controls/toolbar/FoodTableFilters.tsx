@@ -64,7 +64,7 @@ export function foodsToShow(rawFoods: RawFood[], filterKey: string, scored: Map<
 export function FoodTableFilters({ selected, onChange }: { selected: string; onChange: (key: string) => void }) {
   return (
     <div className="flex flex-wrap gap-2 mb-3">
-      {FOOD_FILTERS.map((filter) => {
+      {/* one button per filter */ FOOD_FILTERS.map((filter) => {
         const active = filter.key === selected;
 
         return (

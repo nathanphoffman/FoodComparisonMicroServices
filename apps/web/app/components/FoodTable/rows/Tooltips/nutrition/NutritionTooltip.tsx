@@ -22,5 +22,6 @@ export function NutritionDetailContent({ detail, diet, standard = DEFAULT_NUTRIE
 }
 
 export function NutritionTooltip({ children, ...props }: Props & { children: React.ReactNode }) {
+  // Passes the props through so the tooltip shows the same figures as its cell.
   return <Tooltip content={<NutritionDetailContent {...props} />}>{children}</Tooltip>;
 }

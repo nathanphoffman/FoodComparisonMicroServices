@@ -20,10 +20,10 @@ export function FigureSources({
       <p className="text-neutral-600">{explanation}</p>
       {fields == null ? (
         <p className="text-neutral-400">Loading sources…</p>
-      ) : fields.length === 0 ? (
+      ) : fields.length === 0 ? ( // three states: loading, no sources, then the list
         <p className="text-neutral-400">No sourced inputs recorded for this figure.</p>
       ) : (
-        fields.map((field) => (
+        fields.map((field) => ( // one block per sourced field
           <div key={field} className="space-y-2">
             <h4 className="text-sm font-semibold text-neutral-800">{fieldLabel(field)}</h4>
             <ul className="space-y-2">
@@ -51,7 +51,7 @@ function SourceEntry({ entry }: { entry: SourcedFigure }) {
           </span>
         )}
 
-        <span className="text-neutral-500">confidence {entry.confidence}/5</span>
+        <span className="text-neutral-500">confidence {entry.confidence}/5</span>{/* confidence is scored out of 5 */}
       </div>
       {entry.source.url ? (
         <a

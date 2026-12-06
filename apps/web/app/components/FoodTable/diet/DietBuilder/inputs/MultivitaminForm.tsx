@@ -60,6 +60,7 @@ export function MultivitaminForm({
       />
       <span>per week</span>
       <button
+        // Adds every vitamin at the same percent of its daily need.
         onClick={() =>
           onAdd(VITAMIN_KEYS.map((key) => ({ key, dose: (dailyNeeds[key] * percent) / PERCENT, perWeek, percent: true })))
         }

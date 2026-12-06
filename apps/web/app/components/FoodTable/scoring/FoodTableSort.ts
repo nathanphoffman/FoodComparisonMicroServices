@@ -69,6 +69,7 @@ export function useFoodTableSort() {
 
   // Stable between renders unless the sort changes, so the table can be memoized on it
   const sortRows = useCallback(
+    // Sorts a copy, so the original food order is never changed.
     (foods: RawFood[], scored: Map<string, ScoredRow>): RawFood[] => {
       if (!sortKey) return foods;
 
@@ -76,8 +77,10 @@ export function useFoodTableSort() {
         const scoredA = scored.get(first.slug);
         const scoredB = scored.get(second.slug);
         const field = SORT_FIELDS[sortKey];
+
         // Names come from the food itself; other keys read the scored row, or null if the key has no field.
         const valueA = sortKey === "name" ? first.name : field ? (scoredA?.[field] ?? null) : null;
+
         // Same lookup for the second food.
         const valueB = sortKey === "name" ? second.name : field ? (scoredB?.[field] ?? null) : null;
 

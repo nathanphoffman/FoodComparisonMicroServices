@@ -31,6 +31,7 @@ export function toNutritionDetail(food: RawFood): NutritionDetail {
 
 /** Each ingredient that's in the food list with a positive share, with its mass; a calorie share becomes mass by dividing by calories per gram (same as the WASM blend). */
 function ingredientMasses(diet: DietInput, foods: RawFood[]): { food: RawFood; mass: number }[] {
+  // flatMap lets an unknown or empty ingredient return [] and drop out.
   return diet.ingredients.flatMap(({ slug, fraction }) => {
     const food = foods.find((candidate) => candidate.slug === slug);
 
@@ -90,6 +91,7 @@ export function blendDietNutrition(diet: DietInput, foods: RawFood[]): Nutrition
     sugar: blend((food) => food.sugar),
     protein: blend((food) => food.protein) ?? 0,
     micronutrients: Object.keys(micronutrients).length > 0 ? micronutrients : null,
+    // Empty groups become null so the UI can hide that section.
     aminoAcids: Object.keys(aminoAcids).length > 0 ? aminoAcids : null,
   };
 }

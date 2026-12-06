@@ -17,6 +17,7 @@ export function useFoodData(dataRegion: DataRegion) {
     async function fetchFoods() {
       try {
         await loadWasm();
+        // Region goes in the query string so the API returns that region's data.
         const response = await fetch(`${API_URL}/api/foods?region=${dataRegion}`);
 
         if (!response.ok) throw new Error(`API error ${response.status}`);

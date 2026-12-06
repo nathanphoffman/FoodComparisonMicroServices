@@ -44,7 +44,7 @@ export function FoodDetailModal({ food, scoredRow, labels, mathContext, onClose 
 
         <div className="overflow-y-auto px-5 py-4">
           <div className="space-y-1.5">
-            {FIGURES.map((figure) => (
+            {/* one tile per figure */ FIGURES.map((figure) => (
               <FigureTile
                 key={figure.key}
                 figure={figure}

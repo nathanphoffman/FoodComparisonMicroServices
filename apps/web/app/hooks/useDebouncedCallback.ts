@@ -9,6 +9,7 @@ export const DEBOUNCE_MS = 500;
 export function useDebouncedCallback<Callback extends (...args: never[]) => void>(
   callback: Callback | undefined,
   delay: number,
+// Ref holds the latest callback so the debounced wrapper never calls a stale one.
 ): (...args: Parameters<Callback>) => void {
   const callbackRef = useRef(callback);
   callbackRef.current = callback;

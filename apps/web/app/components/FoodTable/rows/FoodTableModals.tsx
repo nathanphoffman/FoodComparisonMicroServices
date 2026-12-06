@@ -33,6 +33,7 @@ export function FoodTableModals({ data, sliderValues, display, diet, detail }: P
           scoring={{ scored, foodSlugs: data.foodSlugs, unit: display.unit }}
           rawLandM2PerKg={{
             diet: dietInput ? blendLandM2PerKg(dietInput, rawFoods, rawLandOf) : null,
+            // Each land figure is null until there is a diet to blend.
             benchmark: averageDiet ? blendLandM2PerKg(averageDiet, rawFoods, rawLandOf) : null,
           }}
 

@@ -61,11 +61,13 @@ export function aminoAcidProfile(detail: Pick<NutritionDetail, "protein" | "amin
 
   const perProtein = (key: AminoAcidKey): number | null =>
     aminoAcids[key] == null ? null : (aminoAcids[key]! * 1000) / protein;
+
   // A requirement is dropped when any of its amino acids is unknown; otherwise its parts are summed.
   const requirements = AMINO_ACID_REQUIREMENTS.flatMap(({ label, keys, mgPerGramProtein: needed }) => {
     const parts = keys.map(perProtein);
 
     if (parts.some((part) => part == null)) return [];
+
     // Add up the amino acids in the group (the weakest group sets the score later).
     const mgPerGramProtein = parts.reduce<number>((sum, part) => sum + part!, 0);
 
@@ -87,6 +89,7 @@ export function aminoAcidProfile(detail: Pick<NutritionDetail, "protein" | "amin
     requirements,
     others,
     score: weakest ? Math.min(1, weakest.share) : null,
+    // With no amino acid data there is no weakest one, so both values are null.
     limiting: weakest ? weakest.label : null,
   };
 }

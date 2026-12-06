@@ -61,6 +61,7 @@ export function useIngredientEditing({ foods, saved, updateFoods, markActive }: 
     addIngredient,
     slideIngredient,
     setFine,
+    // Keeps every ingredient except the one being removed.
     removeIngredient: (slug: string) =>
       updateFoods({ basis, ingredients: ingredients.filter((ingredient) => ingredient.slug !== slug) }),
     changeBasis: (newBasis: Saved["basis"]) => updateFoods({ basis: newBasis, ingredients }),
