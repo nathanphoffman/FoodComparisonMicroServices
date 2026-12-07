@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { QueryProvider } from "./QueryProvider";
 
 export const metadata: Metadata = {
   title: "Food Comparison",
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Foods
           </Link>
         </nav>
-        <main className="max-w-[1400px] mx-auto p-4 md:p-8">{children}</main>
+        <main className="max-w-[1400px] mx-auto p-4 md:p-8">
+          <QueryProvider>{children}</QueryProvider>
+        </main>
       </body>
     </html>
   );

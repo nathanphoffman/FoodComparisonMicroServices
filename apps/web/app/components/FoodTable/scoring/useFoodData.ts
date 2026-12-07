@@ -1,45 +1,23 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import type { DataRegion, RawFood } from "../types/FoodTableTypes";
 import { loadWasm } from "./FoodTableWASMIntegration";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5050";
+const NO_FOODS: RawFood[] = [];
 
-/** Loads the WASM module and the raw foods from the C# API on mount and whenever the data region changes. */
+// Loads the WASM scorer and the foods together; the region is in the query string so the API returns that region's data.
+async function fetchFoods(dataRegion: DataRegion): Promise<RawFood[]> {
+  await loadWasm();
+  const response = await fetch(`${API_URL}/api/foods?region=${dataRegion}`);
+
+  if (!response.ok) throw new Error(`API error ${response.status}`);
+
+  return response.json();
+}
+
+/** Loads the WASM module and the raw foods from the C# API, cached per data region so switching back is instant. */
 export function useFoodData(dataRegion: DataRegion) {
-  const [rawFoods, setRawFoods] = useState<RawFood[]>([]);
-  const [loadingApi, setLoadingApi] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data, isPending, error } = useQuery({ queryKey: ["foods", dataRegion], queryFn: () => fetchFoods(dataRegion) });
 
-  useEffect(() => {
-    let cancelled = false;
-
-    // Loads the WASM scorer and the foods together; `cancelled` stops a slow response from overwriting a newer region.
-    async function fetchFoods() {
-      try {
-        await loadWasm();
-        // Region goes in the query string so the API returns that region's data.
-        const response = await fetch(`${API_URL}/api/foods?region=${dataRegion}`);
-
-        if (!response.ok) throw new Error(`API error ${response.status}`);
-        const foods: RawFood[] = await response.json();
-
-        if (cancelled) return;
-        setRawFoods(foods);
-      } catch (fetchError) {
-        console.error("Could not load the foods:", fetchError);
-
-        if (!cancelled) setError(String(fetchError));
-      } finally {
-        if (!cancelled) setLoadingApi(false);
-      }
-    }
-
-    fetchFoods();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [dataRegion]);
-
-  return { rawFoods, loadingApi, error };
+  return { rawFoods: data ?? NO_FOODS, loadingApi: isPending, error: error ? String(error) : null };
 }
